@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>褶裥横截面 · ThreadFit</title>
+<style>
+:root{--red:#b63926;--green:#146d61;--ink:#292b27}
+body{margin:auto;max-width:1260px;background:#f6f3ed;font:15px/1.65 "Microsoft YaHei",sans-serif;color:var(--ink);padding:24px}
+h1,h2,p{margin:0}h1{font:600 30px/1.5 STSong,SimSun,serif;letter-spacing:.07em}h2{font-size:18px}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav{margin:18px 0}button{padding:7px 14px;border:none;background:#e9e3d8;border-radius:9px;cursor:pointer;color:#423d34;font:inherit}
+input{flex:1;min-width:72px;accent-color:var(--red)}
+#grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,410px),1fr));gap:18px}
+article{padding:18px 23px;border-radius:16px;background:#fffefa;border:1px solid #e6e0d3}
+canvas{display:block;width:100%;height:auto}small{font-size:13px;color:#797266}b{color:var(--red)}strong{color:var(--green)}
+.note{margin:17px 0 9px}#range{min-width:82px}#m{font-size:12px;letter-spacing:.14em}
+@media(max-width:720px){body{padding:13px}article{padding:14px}nav{gap:6px}button{font-size:12px}}
+</style>
+<header><h1>裙褶里，藏着多少布？</h1><small id="m">THREADFIT　 /　 裁片检查</small></header>
+<p>沿同一圈网格依次连线。<strong>青色沿环向前进</strong>，<b>朱红色沿环向折回</b>。下图放大连续几褶，圆点为真实顶点。</p>
+<nav><button data-v="0">腰口</button><button data-v="50">裙中</button><button data-v="100">下摆</button><input type="range" id="slide" min="0" max="100" value="100" aria-label="从腰口到下摆"><span id="range"></span></nav>
+<div id="grid"></div>
+<div class="note">读图时看下面的放大图。凹凸纹路也会增加布长，沿圆周折回的布段能形成重叠。图中数值来自静止参考网格，实际能释放多少布量还取决于缝线、约束和碰撞。</div>
+<small>仅适用于以 Z 为竖轴、按顺序闭合且中心合理的环形裁片。以 XY 截面上相对环心的切向步长判断折回，忽略不足 0.01 mm 的反向步长。周长按三维边长求和。每列单独缩放，比例尺以毫米标注。折回次数不能代替层间接触测试。</small>
+<script>
+const bands=__DATA__,panels=[],slide=document.getElementById('slide')
+for(const b of bands){
+ let e=document.createElement('article');e.innerHTML='<div class="row"><h2></h2><small></small></div><canvas width="1100" height="910"></canvas><div class="row"><span></span><b></b></div>'
+ document.getElementById('grid').append(e)
+ e.querySelector('h2').textContent=b.title
+ panels.push(e)
+}
+function draw(b,e){
+ const row=Math.round((b.rings.length-1)*+slide.value/100),r=b.rings[row],pts=r.points,n=pts.length,back=new Set(r.back)
+ const c=e.querySelector('canvas').getContext('2d')
+ e.querySelector('small').textContent='第 '+(row+1)+' / '+b.rings.length+' 圈 · '+n+' 点'
+ e.querySelector('span').textContent='沿布面一圈 '+r.perimeter.toFixed(3)+' m'
+ e.querySelector('b').textContent='折回 '+r.groups+' 处'
+ c.setTransform(2,0,0,2,0,0);c.clearRect(0,0,550,455);c.lineCap='round';c.lineJoin='round'
+ const label=(s,x,y)=>{c.font='13px sans-serif';c.fillStyle='#81786a';c.fillText(s,x,y)}
+ function line(x,y,X,Y,col,w){c.beginPath();c.moveTo(x,y);c.lineTo(X,Y);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+ function dot(x,y,t,col){c.beginPath();c.arc(x,y,t,0,Math.PI*2);c.fillStyle=col;c.fill()}
+ function paint(ids,map,w,mark){
+    for(let i=0;i<ids.length-1;i++){
+       let a=ids[i],k=ids[i+1],p=map(pts[a]),q=map(pts[k])
+       const color=back.has(a)?'#ba3624':'#146d61'
+       line(...p,...q,color,w+(back.has(a)?.9:0))
+       if(mark){dot(...p,3.05,color);dot(...p,1.18,'#fff')}
+    }
+ }
+ c.fillStyle='#faf7ef';c.fillRect(0,289,550,163)
+ const sc=128/Math.max(...pts.map(p=>Math.hypot(...p)))
+ const map=([x,y])=>[275+x*sc,142+y*sc]
+ for(let k=-2;k<=2;k++){
+  line(50,142+k*54,500,142+k*54,'#ede9e1',.8)
+  line(275+k*54,9,275+k*54,278,'#ede9e1',.8)
+ }
+ const start=pts.reduce((a,p,i)=>p[1]<pts[a][1]?i:a,0),num=Math.round(b.stride*2.65)
+ const idx=Array.from({length:num+1},(_,j)=>(j+start+n-(num>>1))%n)
+ paint(idx,map,9,false)
+ paint(Array.from({length:n+1},(_,j)=>j%n),map,1.85,false)
+ label('俯视',16,29);label('局部展开查看',15,312)
+ const loc=idx.map(j=>pts[j]),x=loc.map(p=>p[0]),y=loc.map(p=>p[1])
+ const xmin=Math.min(...x),xmax=Math.max(...x),ymin=Math.min(...y),ymax=Math.max(...y)
+ const factor=Math.min(492/(xmax-xmin),98/(ymax-ymin))
+ const detail=([x,y])=>[275+(x-(xmin+xmax)/2)*factor,374+(y-(ymin+ymax)/2)*factor]
+ paint(idx,detail,2.45,true)
+ const mm=[5,10,20,50,100].filter(x=>x*factor<91).pop()||1
+ line(530-mm*factor,435,530,435,'#554e46',1.5)
+ label(mm+' mm',477,450)
+}
+function update(){
+ document.getElementById('range').textContent='自腰口 '+slide.value+'%'
+ bands.forEach((b,i)=>draw(b,panels[i]))
+}
+slide.oninput=update;document.querySelectorAll('button').forEach(k=>k.onclick=()=>{slide.value=k.dataset.v;update()})
+update()
+</script></html>

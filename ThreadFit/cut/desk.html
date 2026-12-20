@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手作裁剪台 · ThreadFit</title>
+<style>
+:root{--ivory:#f8f6ef;--color:#252e2a;--dim:#686d63;--accent:#a13e2f;--line:#d9d5c8;--green:#2a584d;--back:#e9e3d4}
+*{box-sizing:border-box}body{margin:0;color:var(--color);font:14px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif;background:var(--ivory);font-variant-numeric:tabular-nums}
+button,select{font:inherit;color:inherit;border:1px solid var(--line);background:#fffcf5;border-radius:7px;transition:.12s;cursor:pointer;min-height:37px;outline-offset:3px;padding:5px 9px;white-space:nowrap}
+button:enabled:hover,select:enabled:hover{background:#efe9dc;border-color:#b5ac9a}
+button:disabled{cursor:default;opacity:.45}button.on,button.on:hover{background:var(--green);border-color:var(--green);color:white}
+button.main,button.main:enabled:hover{color:white;background:var(--accent);border-color:var(--accent);min-height:43px;font-weight:600;letter-spacing:.05em}
+button.main:enabled:hover{background:#873429}
+input[type=checkbox],input[type=range]{accent-color:var(--green);cursor:pointer}input[type=checkbox]{width:16px;height:16px;margin:0}
+input[type=range]{width:100%}label{display:flex;align-items:center;gap:6px;cursor:pointer}
+[hidden]{display:none!important}
+main{display:grid;grid-template-columns:minmax(0,1fr) clamp(310px,25vw,384px);height:100dvh}
+aside{border-left:1px solid var(--line);display:flex;flex-direction:column;overflow-y:auto;gap:20px;padding:24px;scrollbar-width:thin}
+header,.row,.duo,.data{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.row button,.duo>*{flex:1}h1,h2,p{margin:0}
+h1{font:600 26px/1.25 Georgia,"STSong",SimSun,serif;letter-spacing:.1em}
+h2{font-size:15px}small,p{font-size:12px;color:var(--dim)}
+small{font-family:"Segoe UI","Microsoft YaHei",sans-serif}
+section{display:grid;gap:11px;border-bottom:1px solid var(--line);padding-bottom:18px}
+section:last-of-type{border:0;padding:0}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#work{background:radial-gradient(ellipse at 44% 46%,#f7f2e5 0,#eae4d6 63%,#e2dac9 98%);position:relative;overflow:hidden;display:grid;grid-template-rows:80px minmax(0,1fr) 58px}
+header{padding:14px 26px 8px;z-index:3}
+header .stamp{display:flex;align-items:center;gap:12px}
+header .title{font-size:10px;color:#6d6758;letter-spacing:.19em;margin-top:3px}
+svg{height:43px;width:43px;color:var(--accent)}
+#mode{font-size:12px;display:flex;gap:9px;align-items:center;border:1px solid #ddd3c1;background:#fffdf5cb;padding:7px 13px;border-radius:22px}
+#mode::before{content:"";width:7px;height:7px;background:#418776;border-radius:8px}
+#space{position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#fabric{cursor:crosshair}#scene{cursor:grab}
+footer{z-index:3;text-align:center;padding:10px 20px 0;color:#655f50;font-size:13px}
+#info{white-space:normal}#toast{position:absolute;top:95px;left:50%;width:auto;max-width:90%;transform:translateX(-50%);padding:9px 16px;border-radius:7px;background:#1c2e29e6;color:white;z-index:5;opacity:0;pointer-events:none}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:8px;padding:10px 0;text-align:center;background:#f2efe5}
+.metrics>div+div{border-left:1px solid var(--line)}
+.metrics b{display:block;font:600 20px Georgia,serif;color:var(--green);margin:0 auto 2px}
+.stats{display:grid;gap:6px;font-size:12px;color:var(--dim)}.stats b{color:var(--color);font-weight:600}
+#stock{width:100%;min-width:0}#selection{color:var(--green);font-weight:600}
+#error{color:#8c2c23;font-size:13px;overflow-wrap:anywhere}
+#work.preview{background:#d5cfc0}#scene{border-top:1px solid #cec7b8;border-bottom:1px solid #cec7b8}
+button[data-kind]{text-align:left}button[data-kind] span{font:italic 12px Georgia,serif;padding-right:8px;opacity:.75}
+@media(max-height:840px){aside{padding:16px 20px;gap:12px}section{gap:8px;padding-bottom:12px}.metrics{padding:6px 0}button,select{min-height:32px}}
+@media(max-width:760px){main{display:block}#work{height:61dvh;min-height:357px;position:sticky;top:0;z-index:2;grid-template-rows:62px minmax(0,1fr) 52px}aside{padding:16px;gap:14px;overflow-y:visible}header{padding:8px 14px}svg{width:33px;height:33px}h1{font-size:20px}header .stamp{gap:7px}header .title{font-size:8px}#mode,footer{font-size:11px}section{gap:9px;padding-bottom:14px}}
+</style>
+<main>
+<div id="work">
+<header><div class="stamp"><svg viewBox="0 0 48 48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="44" height="44" rx="12"/><path d="M12 32L35 9Q36 16 24 24L35 37 29 34 13 14" stroke-linejoin="round"/><circle cx="14" cy="15" r="5" fill="#ece6d6"/><circle cx="14" cy="32" r="5" fill="#ece6d6"/><circle cx="24" cy="24" r="1.4" fill="currentColor"/></svg>
+<div><h1>手作裁剪台</h1><div class="title">THREADFIT · PATTERN STUDIO</div></div></div>
+<div id="mode">平铺裁剪</div></header>
+<div id="space"><canvas id="fabric"></canvas><canvas id="scene" hidden></canvas></div>
+<footer><span id="info"></span></footer><div id="toast" role="status"></div>
+</div>
+<aside>
+<section id="choices">
+<div class="data"><h2>裁剪样式</h2><small id="measure"></small></div>
+<div class="tabs" id="styles"><button data-kind="0"><span>01</span>裁衣片</button><button data-kind="1"><span>02</span>裁绣布</button><button data-kind="2"><span>03</span>剪窗花</button><button data-kind="3"><span>04</span>自由裁剪</button></div>
+<select id="stock" aria-label="布料"></select>
+<p id="paperNote" hidden>八向对称纹样 · 画一笔会沿八个方向同步裁开。纸张只演示平面裁剪。</p>
+<button id="example" class="main">沿样线裁剪</button>
+</section>
+<section id="tools">
+<div class="data"><h2>操作</h2><small id="selection"></small></div>
+<div class="row"><button id="draw" class="on">划切</button><button id="choose">选片</button><button id="undo">撤销</button></div>
+<div class="data"><label><input type="checkbox" id="guide" checked>样线</label><label><input type="checkbox" id="solo">只看选片</label><label id="mirrorbox" hidden><input type="checkbox" id="mirror" checked>对称</label></div>
+<div class="row"><button id="clear">重铺</button><button id="svg">导出 SVG</button></div>
+<button id="try" class="on">拿起选片试风</button>
+</section>
+<section id="flying" hidden>
+<div class="data"><h2>悬起布片</h2><small id="airRead">2.0 m/s</small></div>
+<input type="range" id="air" aria-label="风速" min="0" max="8" value="2" step=".1">
+<div class="row"><button id="pause">暂停</button><button id="letGo">松手</button><button id="redo">重试</button></div>
+<button id="return" class="main">放回裁剪台</button>
+<p>选片保留原来的材料坐标和孔洞。这里用两个支点悬挂，松手后布片会自由落下。</p>
+</section>
+<section id="records">
+<div class="data"><h2>实测数据</h2><label><input type="checkbox" id="net">网格</label></div>
+<div class="metrics"><div><b id="pieces">1</b><small>独立裁片</small></div><div><b id="area">0</b><small>选片 cm²</small></div><div><b id="points">0</b><small id="ptName">网格点</small></div></div>
+<div class="stats">
+<div class="data">每段裁切均值<b id="segment">—</b></div>
+<div class="data">最近分片耗时<b id="join">—</b></div>
+<div class="data">布料 CPU 每步<b id="clock">平铺 · 未运行</b></div>
+</div>
+<p id="note">仅在落刀附近细分网格，松手后识别裁片。样线用于演示，不含缝份。</p>
+<div id="error"></div>
+</section>
+</aside>
+</main>
+<script>
+'use strict'
+const materials=__MATERIALS__,data='__MODULE__'
+const $=id=>document.getElementById(id),canvas=$('scene')
+const PI=Math.PI,TAU=2*PI,clamp=(a,l,h)=>Math.max(l,Math.min(a,h))
+const dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=a=>a.map(k=>k/(Math.hypot(...a)||1)),mul=(a,k)=>a.map(v=>v*k),add=(a,b)=>a.map((v,i)=>v+b[i]),sub=(a,b)=>a.map((v,i)=>v-b[i])
+/* art.js */
+/* draw.js */
+/* Patterns.js */
+/* desk.js */
+</script></html>

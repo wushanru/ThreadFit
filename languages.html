@@ -1,0 +1,37 @@
+<style>
+#langs{display:flex;align-items:center;justify-content:flex-end;gap:5px;font:12px "Segoe UI",sans-serif;margin:10px 0 2px}
+#langs>a{text-decoration:none;color:#685f53;padding:5px 9px;line-height:1.2;white-space:nowrap;border-radius:20px}
+#langs>a[aria-current]{background:#256c60;color:#fff}
+#langs a:hover,#langs a:focus-visible{text-decoration:underline}
+body:has(#scene) #langs{margin:0 0 -5px}
+html[lang="en"] #views button,html[lang="ja"] #views button{min-width:43px;width:auto;font-size:12px}
+html[lang="en"] #views{align-items:stretch}
+html[lang="en"] h1{font-family:Georgia,serif;letter-spacing:.01em}
+html[lang="en"] button{letter-spacing:0;padding-inline:6px}
+html[lang="en"] aside small,html[lang="en"] .note{letter-spacing:0}
+html[lang="en"] #guide{white-space:normal;text-align:center}
+html[lang="en"] #layers{grid-template-columns:1fr 1fr}
+@media(max-width:1100px){#stage .status{top:78px}#stage footer{display:none}}
+@media(max-width:760px){body:has(#scene){display:grid;grid-template-columns:1fr;grid-template-rows:67svh auto;overflow:auto}#main{min-height:420px}#main .float{width:max-content;max-width:98%;flex-wrap:wrap;justify-content:center}#guide{font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:88%}#stage .status{left:14px;transform:none;top:61px;font-size:11px}#stage header{display:none}#stage nav{top:12px;left:14px;right:auto}#stage .pad{bottom:15px;left:15px}}
+</style>
+<div id="langs" role="navigation" aria-label="Language"><a href="?lang=zh" lang="zh-CN">中文</a><a href="?lang=en" lang="en">English</a><a href="?lang=ja" lang="ja">日本語</a></div>
+<script>
+const TF_LANG=([0,1,2][['zh','en','ja'].indexOf(new URL(location.href).searchParams.get('lang')||navigator.language.slice(0,2))]??1);
+const TF_TR=(()=>{
+  const labels=__WORDS__, selected=document.querySelectorAll('#langs a')[TF_LANG];
+  selected.setAttribute('aria-current','page');
+  document.documentElement.lang=selected.lang;
+  const tr=s=>TF_LANG&&Object.hasOwn(labels,s)?labels[s][TF_LANG-1]:s;
+  function translate(){
+    document.title=tr(document.title);
+    // Do not walk script text (the data chunks are large).
+    const nodes=document.querySelectorAll('header,main,aside,nav,h1,h2,div,p,span,small,label,button,a,select,option,canvas,text,kbd,b,strong,input');
+    for(const el of nodes){
+      for(const attr of ['title','aria-label']) if(el.hasAttribute(attr))el.setAttribute(attr,tr(el.getAttribute(attr)));
+      for(const n of el.childNodes)if(n.nodeType===3&&Object.hasOwn(labels,n.nodeValue))n.nodeValue=tr(n.nodeValue);
+    }
+  }
+  if(TF_LANG)document.addEventListener('DOMContentLoaded',translate,{once:true});
+  return tr;
+})();
+</script>

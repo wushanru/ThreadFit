@@ -1,0 +1,450 @@
+{
+  "裁布实验室 03 · ThreadFit": [
+    "Cutting Lab 03 · ThreadFit",
+    "裁断ラボ 03 · ThreadFit"
+  ],
+  "三维布料，按下鼠标拖动划切，右键拖动旋转，滚轮缩放": [
+    "Drag to cut, right-drag to orbit and scroll to zoom",
+    "ドラッグで切り、右ドラッグで回転、ホイールで拡大縮小"
+  ],
+  "裁布实验室": [
+    "Cutting Lab",
+    "裁断ラボ"
+  ],
+  "加载中": [
+    "Loading",
+    "読み込み中"
+  ],
+  "从布外划向另一侧试试": [
+    "Start outside the fabric and slice across",
+    "布の外から反対側まで切ってみましょう"
+  ],
+  "暂停或播放 · 空格": [
+    "Pause or play · Space",
+    "一時停止・再生　スペース"
+  ],
+  "前进一个物理步 · 句号": [
+    "One physics step · Period",
+    "1ステップ進む　ピリオド"
+  ],
+  "逐帧": [
+    "Step",
+    "コマ送り"
+  ],
+  "播放速度": [
+    "Playback speed",
+    "再生速度"
+  ],
+  "1× 原速": [
+    "1× Normal",
+    "1× 等速"
+  ],
+  "重新悬挂 · R": [
+    "Hang a fresh sheet · R",
+    "掛け直す　R"
+  ],
+  "重置": [
+    "Reset",
+    "リセット"
+  ],
+  "全屏": [
+    "Fullscreen",
+    "全画面"
+  ],
+  "布面操作": [
+    "Tools",
+    "操作"
+  ],
+  "回到正面": [
+    "Front view",
+    "正面へ"
+  ],
+  "划切": [
+    "Cut",
+    "切る"
+  ],
+  "牵引": [
+    "Grab",
+    "つかむ"
+  ],
+  "旋转": [
+    "Orbit",
+    "回転"
+  ],
+  "右键旋转 · 滚轮缩放 · 双击还原视角": [
+    "Right-drag to orbit · Scroll to zoom · Double-click to reset",
+    "右ドラッグで回転、ホイールで拡大縮小、ダブルクリックで戻す"
+  ],
+  "演示斜切与慢放": [
+    "Watch a slow-motion cut",
+    "斜め切りをスロー再生"
+  ],
+  "松开布夹": [
+    "Unclip",
+    "外す"
+  ],
+  "落到竹竿": [
+    "Drop on rod",
+    "竹竿に掛ける"
+  ],
+  "物理网格": [
+    "Physics mesh",
+    "物理メッシュ"
+  ],
+  "竹竿碰撞": [
+    "Rod contact",
+    "竹竿との接触"
+  ],
+  "面料": [
+    "Fabric",
+    "生地"
+  ],
+  "切换布料": [
+    "Choose fabric",
+    "生地を選択"
+  ],
+  "风速": [
+    "Wind speed",
+    "風速"
+  ],
+  "正面吹": [
+    "Front",
+    "正面"
+  ],
+  "左侧吹": [
+    "Left",
+    "左"
+  ],
+  "背面吹": [
+    "Back",
+    "背面"
+  ],
+  "右侧吹": [
+    "Right",
+    "右"
+  ],
+  "实时数据": [
+    "Live stats",
+    "計測"
+  ],
+  "物理步长 1/60 s": [
+    "Step 1/60 s",
+    "刻み幅 1/60 秒"
+  ],
+  "独立布片": [
+    "Pieces",
+    "布片"
+  ],
+  "自由布片": [
+    "Free",
+    "自由な布片"
+  ],
+  "物理顶点": [
+    "Vertices",
+    "頂点"
+  ],
+  "休眠布片仍会响应接触、抓取、改风和切割": [
+    "Sleeping pieces wake on contact, handling, wind changes or cuts",
+    "接触、つかみ、風の変化、切断で再開"
+  ],
+  "休眠布片 / 休眠点数 ": [
+    "Asleep · pieces / points ",
+    "休止中の布片 / 頂点 "
+  ],
+  "解算 CPU · 每步均值 ": [
+    "Solver CPU · mean / step ",
+    "CPU 平均 / ステップ "
+  ],
+  "最近一刀 · 分段峰值 ": [
+    "Last cut · peak segment ",
+    "直近の切断・最大区間 "
+  ],
+  "当前最大拉伸 · 边长 > 1 mm ": [
+    "Peak stretch · edges > 1 mm ",
+    "最大伸び・辺長 > 1 mm "
+  ],
+  "三角形 / 约束 ": [
+    "Triangles / constraints ",
+    "三角形 / 拘束 "
+  ],
+  "精细接触": [
+    "Fine contact",
+    "高精度接触"
+  ],
+  "标准 · 5 子步": [
+    "Standard · 5 substeps",
+    "標準・5分割"
+  ],
+  "金线标出布边。多刀用标准档，近看两片落布可开精细档。": [
+    "Gold marks free edges. Use standard for many cuts, fine for close contact between two pieces.",
+    "金色は布端。多く切るときは標準、2枚の接触を近くで見るときは高精度を選びます。"
+  ],
+  "需要支持 WebGL 2 的浏览器，请打开硬件加速。": [
+    "Enable hardware acceleration in a WebGL 2 browser.",
+    "WebGL 2 対応ブラウザでハードウェアアクセラレーションを有効にしてください。"
+  ],
+  "阴影缓冲初始化失败": [
+    "Cannot initialize shadow buffer",
+    "影の初期化に失敗"
+  ],
+  "拖动自由布点，松手后观察回弹": [
+    "Grab a free point and release it to see the rebound",
+    "自由な点を引いて離すと戻りを確認できます"
+  ],
+  "拖动画面旋转，滚轮缩放": [
+    "Drag to orbit, scroll to zoom",
+    "ドラッグで回転、ホイールで拡大縮小"
+  ],
+  "可以继续切断片，或用牵引检查连接": [
+    "Cut again or grab a piece to check the seam",
+    "さらに切るか、つかんでつながりを確認"
+  ],
+  "继续": [
+    "Resume",
+    "再開"
+  ],
+  "暂停": [
+    "Pause",
+    "停止"
+  ],
+  "已暂停": [
+    "Paused",
+    "一時停止"
+  ],
+  "实时解算": [
+    "Live",
+    "計算中"
+  ],
+  "面料数据无效": [
+    "Invalid material",
+    "生地データが無効"
+  ],
+  "暂存空间不足": [
+    "Insufficient workspace",
+    "作業メモリ不足"
+  ],
+  "导入失败": [
+    "Import failed",
+    "読み込みに失敗"
+  ],
+  "无风落杆 · 可以继续切割或牵引": [
+    "Calm drop · Keep cutting or pulling",
+    "無風で落下・切断やつかみを続けられます"
+  ],
+  "已切换为水平释放，风速已归零": [
+    "Horizontal release, wind set to zero",
+    "水平からの落下に切り替え、風速をゼロにしました"
+  ],
+  "布夹已松开": [
+    "Clips released",
+    "クリップを外しました"
+  ],
+  "所有布片已释放，可继续切割": [
+    "All pieces released. Keep cutting.",
+    "布片をすべて解放しました。引き続き切断できます。"
+  ],
+  "求解中断，请重置": [
+    "Solver stopped. Reset to restart.",
+    "演算停止。リセットしてください"
+  ],
+  "已达网格容量，请重置": [
+    "Mesh limit reached. Reset to restart.",
+    "メッシュ上限。リセットしてください"
+  ],
+  "本段未通过网格检查，已保留原拓扑 · ": [
+    "Invalid segment, mesh preserved · ",
+    "不正な区間。元のメッシュを維持・ "
+  ],
+  "网格检查未通过 · ": [
+    "Mesh check failed · ",
+    "メッシュ検査失敗・ "
+  ],
+  "斜切演示 · 拖动布面可随时接手": [
+    "Diagonal cut · Drag to take over",
+    "斜め切り・ドラッグで操作に戻る"
+  ],
+  "0.1× 慢放 · 观察切口两侧的真实三角形": [
+    "0.1× · Inspect triangles on both sides of the cut",
+    "0.1倍・切り口の両側の三角形を確認"
+  ],
+  "已切透 · 下半片自由落下": [
+    "Severed · Lower piece falling freely",
+    "切断完了・下側が自由落下"
+  ],
+  "局部切口 · 布面仍相连": [
+    "Partial cut · Still connected",
+    "部分切断・まだつながっています"
+  ],
+  "刀路没有切到布面": [
+    "The blade missed the fabric",
+    "刃が布に触れませんでした"
+  ],
+  "请靠近一个自由布点": [
+    "Move closer to a free point",
+    "自由な点に近づけてください"
+  ],
+  "已暂停，按逐帧观察牵引": [
+    "Paused. Step to inspect the pull.",
+    "停止中。コマ送りでつかみを確認"
+  ],
+  "风向": [
+    "Wind",
+    "風向"
+  ],
+  "单步待命": [
+    "Ready",
+    "待機"
+  ],
+  "布面休眠": [
+    "Asleep",
+    "休止中"
+  ],
+  "暂停 · 1 步 = 1/60 s": [
+    "Paused · Step 1/60 s",
+    "停止中・1ステップ 1/60 秒"
+  ],
+  " 步 / 秒": [
+    " steps/s",
+    " ステップ / 秒"
+  ],
+  "接触设置失败": [
+    "Cannot set contact mode",
+    "接触設定に失敗"
+  ],
+  "精细 · 12 子步": [
+    "Fine · 12 substeps",
+    "高精度・12分割"
+  ],
+  "增加布边接触检查 · 碎片多时开销较大": [
+    "Extra edge contact checks cost more with many fragments",
+    "端の接触判定を追加。断片が多いと負荷が増えます"
+  ],
+  "保留切口 · 已恢复标准接触": [
+    "Cuts retained · Standard contact",
+    "切り口はそのまま・標準接触"
+  ],
+  "浏览器未允许全屏": [
+    "Browser blocked fullscreen",
+    "全画面表示が許可されていません"
+  ],
+  "保留当前切口，已更新面料参数": [
+    "Material updated. Cuts retained.",
+    "生地を更新しました。切り口は維持します。"
+  ],
+  "无法继续运行 · ": [
+    "Cannot continue · ",
+    "続行できません・ "
+  ],
+  "衣": [
+    "衣",
+    "衣"
+  ],
+  "正": [
+    "Front",
+    "正面"
+  ],
+  "侧": [
+    "Side",
+    "横"
+  ],
+  "背": [
+    "Back",
+    "背面"
+  ],
+  "全": [
+    "Fit",
+    "全体"
+  ],
+  "空格": [
+    "Space",
+    "空白"
+  ],
+  "裙": [
+    "Skirt",
+    "スカート"
+  ],
+  "外套": [
+    "Coat",
+    "上着"
+  ],
+  "长裙": [
+    "Skirt",
+    "スカート"
+  ],
+  "轻纱": [
+    "Gauze",
+    "ガーゼ"
+  ],
+  "轻透、易扬起": [
+    "Airy and light",
+    "軽く舞う"
+  ],
+  "真丝": [
+    "Silk",
+    "絹"
+  ],
+  "柔滑、有光泽": [
+    "Smooth sheen",
+    "滑らかな光沢"
+  ],
+  "普通棉布": [
+    "Cotton",
+    "綿"
+  ],
+  "原版平挂布样": [
+    "Standard hanging swatch",
+    "標準の吊り布"
+  ],
+  "粗麻布": [
+    "Hemp",
+    "麻"
+  ],
+  "粗纺、折痕较硬": [
+    "Coarse and crisp",
+    "粗く硬い折り目"
+  ],
+  "牛仔布": [
+    "Denim",
+    "デニム"
+  ],
+  "斜纹、挺括": [
+    "Firm twill",
+    "張りのある綾織"
+  ],
+  "厚冬衣": [
+    "Winter wool",
+    "冬物の厚地"
+  ],
+  "蓬厚、回弹小": [
+    "Lofty, low rebound",
+    "厚く、戻りが小さい"
+  ],
+  "床单": [
+    "Sheet",
+    "シーツ"
+  ],
+  "平滑、易舒展": [
+    "Smooth, easy to spread",
+    "滑らかで広げやすい"
+  ],
+  "薄被": [
+    "Light quilt",
+    "薄掛け布団"
+  ],
+  "薄绗缝、缓慢起伏": [
+    "Soft rolling folds",
+    "緩やかな波"
+  ],
+  "厚棉被": [
+    "Heavy quilt",
+    "厚い綿布団"
+  ],
+  "厚绗缝、沉重": [
+    "Heavy quilting",
+    "厚く重い"
+  ],
+  "拖过布面直接划切，切换到牵引可拉动布料": [
+    "Drag across the cloth to cut. Select Grab to pull.",
+    "ドラッグして裁断。「つかむ」で布を引けます。"
+  ]
+}

@@ -1,0 +1,203 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ThreadFit · 衣片截面</title>
+<style>
+:root{--ink:#222c2a;--green:#145e52;--line:#e2dfd5;--red:#ba4228;--muted:#696b63}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f4ef;color:var(--ink);font:15px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1350px;margin:auto;padding:2vh clamp(12px,3vw,48px) 20px}
+header,.bar,.row,.ops,.pair{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+header{margin-bottom:16px}.mark{letter-spacing:3px;font:bold 11px/1.5 Arial;color:var(--green)}h1{font:600 29px/1.48 "Songti SC",SimSun,serif;letter-spacing:1.5px;margin:0}
+button,select,output{font:inherit;color:inherit;font-variant-numeric:tabular-nums}
+select,button{border:1px solid var(--line);border-radius:8px;background:#fffefa;cursor:pointer;padding:7px 13px;min-height:38px}button:hover{border-color:var(--green)}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--green)}
+select{font-size:15px;min-width:min(280px,85vw);color:var(--green);font-weight:600}
+.ops{justify-content:flex-start;gap:5px}.ops button{font-size:14px;padding:6px 12px}.ops [aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+#layers{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:10px}#layers label{display:flex;align-items:center;gap:6px;padding:3px 10px;border:1px solid var(--line);border-radius:25px;font-weight:600;font-size:14px;background:#fffefa;cursor:pointer}
+input{accent-color:var(--green);cursor:pointer}input[type=checkbox]{margin:0;width:15px;height:15px}
+.board{display:grid;grid-template-columns:minmax(205px,27%) 1fr;border-radius:16px;border:1px solid var(--line);background:#fffefb;overflow:hidden}
+.scene{position:relative;height:clamp(350px,56vh,710px);min-width:0}
+.scene:first-child{background:#f2efe7;border-right:1px solid var(--line)}.title{position:absolute;top:13px;left:15px;color:var(--muted);font-size:13px;pointer-events:none}
+canvas{display:block;width:100%;height:100%;touch-action:none;user-select:none;cursor:move}
+#overview{cursor:crosshair}.zoom{position:absolute;right:12px;top:9px;display:flex;gap:4px}.zoom button{padding:0 9px;min-width:32px;font-size:15px;min-height:30px}
+.row{padding:12px 2px 14px}.row button{padding:4px 10px;font-size:14px}.row input{flex:1;min-width:40px}output{font-size:16px;min-width:103px;text-align:right;color:var(--green);font-weight:600}
+.bar{margin-bottom:9px}#count{color:var(--red);font-size:14px}.strip{background:#fffefa;border:1px solid var(--line);border-radius:12px;padding:12px 17px;margin:0}
+small{font-size:13px;color:var(--muted);display:block;margin-top:8px}label{cursor:pointer}
+@media(max-width:690px){main{padding-top:12px}.board{grid-template-columns:30% 1fr}h1{font-size:23px}header{gap:7px}select{width:100%}.scene{height:46vh;min-height:295px}.title{left:8px;top:10px;font-size:11px}.zoom{bottom:8px;top:auto;right:8px}.ops button{font-size:13px;padding:5px 9px}.row{gap:3px}.row button{padding:3px 7px;font-size:12px}output{min-width:80px;font-size:13px}#layers{gap:5px}#layers label{font-size:12px;padding:4px 6px}.strip{font-size:14px}}
+</style></head><body><main>
+<header><div><div class="mark">THREADFIT　/　MESH INSPECTOR</div><h1 id="title">衣片截面</h1></div><select id="poses" aria-label="选择姿态"></select></header>
+<div id="layers"></div><div class="bar"><div class="ops" id="axes"><button data-axis="0">左右剖切</button><button data-axis="1">前后剖切</button><button data-axis="2">水平剖切</button></div><div class="pair"><label><input id="show" type="checkbox" checked>标记交点</label><span id="count" role="status">载入中…</span></div></div>
+<div class="board"><div class="scene"><canvas id="overview" aria-label="拖动参考线选择切面"></canvas><div class="title">切面位置</div></div><div class="scene"><canvas id="detail" aria-label="真三角形剖面，可缩放平移"></canvas><div class="title" id="axesText">剖面</div><div class="zoom"><button id="minus" aria-label="缩小">−</button><button id="plus" aria-label="放大">＋</button><button id="fit">适配</button></div></div></div>
+<div class="row"><button id="prev">− 1 mm</button><input id="slider" type="range" aria-label="切面位置，毫米" step=".1" min="-500" max="500" value="0"><button id="next">＋ 1 mm</button><output id="at"></output></div>
+<p id="note" class="strip"></p>
+<small>拖动左图参考线或下方滑杆换切面。右图滚轮缩放，拖动平移，双击复位。橙圈标记已勾选的不同层截线相交处，同点按 0.1 mm 分格合并。只统计穿越，不含相切、共面及同层自交。单个切面无交点不能证明整套通过。</small>
+<small>本地文件内含输入的三角网格，仅供获授权者检查。</small>
+</main><script>
+"use strict";
+const {title,data,blobs}=__PAYLOAD__;
+const el=id=>document.getElementById(id),overview=el("overview"),detail=el("detail"),slider=el("slider"),pick=el("poses");
+document.title="ThreadFit · "+title;el("title").textContent=title;
+let shape=[],low=[],high=[],plane=0,cut=0,scale=1,dx=0,dy=0,ref,det,bitmap=null,idle=0,sequence=0,drag=null;
+const files=new Map();
+async function decode(key,dtype){
+ if(files.has(key))return files.get(key);
+ const s=atob(blobs[key]),a=new Uint8Array(s.length);
+ for(let i=0;i<s.length;i++)a[i]=s.charCodeAt(i);
+ const st=new Blob([a]).stream().pipeThrough(new DecompressionStream("deflate"));
+ const arr=new dtype(await new Response(st).arrayBuffer());files.set(key,arr);return arr
+}
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+function schedule(force=false){
+ if(force)bitmap=null;
+ if(!idle)idle=requestAnimationFrame(draw)
+}
+function setAxis(a,value){
+ plane=a;cut=clamp(value??(low[a]+high[a])*.5,low[a],high[a]);
+ for(const btn of el("axes").children)btn.setAttribute("aria-pressed",String(Number(btn.dataset.axis)===a));
+ el("axesText").textContent=["Y–Z　侧面","X–Z　正面","X–Y　俯视"][plane];
+ slider.min=Math.floor(low[plane]*1e4)*.1;slider.max=Math.ceil(high[plane]*1e4)*.1;
+ scale=1;dx=dy=0;setCut(cut);schedule(true)
+}
+function setCut(v){
+ slider.value=1000*v;cut=Number(slider.value)/1000;
+ el("at").textContent=(1000*cut).toFixed(1)+" mm";schedule()
+}
+async function load(){
+ const n=++sequence,c=data[Number(pick.value)],l=c.layers;el("count").textContent="载入中…";
+ const r=await Promise.all(l.map(async b=>({...b,p:await decode(b.pos,Float32Array),t:await decode(b.idx,Uint32Array),on:true})));
+ if(sequence!==n)return;
+ shape=r;
+ low=[0,1,2].map(i=>Math.min(...shape.map(v=>v.low[i])));
+ high=[0,1,2].map(i=>Math.max(...shape.map(v=>v.high[i])));
+ el("layers").replaceChildren(...shape.map(o=>{
+ const l=document.createElement("label"),b=document.createElement("input");
+ b.type="checkbox";b.checked=true;l.style.color=b.style.accentColor=o.color;
+ b.onchange=()=>{o.on=b.checked;schedule(true)};l.append(b,document.createTextNode(o.name));return l}));
+ el("note").textContent=c.note||"当前显示最终三角面在指定位置的截线。";
+ setAxis(c.axis,c.at)
+}
+function view(node,u,v,sz=1,x=0,y=0){
+ const w=node.clientWidth,h=node.clientHeight,r=Math.min(window.devicePixelRatio||1,2.5);
+ if(node.width!==Math.round(w*r)||node.height!==Math.round(h*r)){node.width=Math.round(w*r);node.height=Math.round(h*r)}
+ const c=node.getContext("2d");c.setTransform(r,0,0,r,0,0);
+ const k=Math.max(1,Math.min((w-24)/Math.max(.01,high[u]-low[u]),(h-66)/Math.max(.01,high[v]-low[v])))*sz;
+ return {c,w,h,k,u,v,x:w/2+x-(low[u]+high[u])*.5*k,y:h/2+4+y+(low[v]+high[v])*.5*k}
+}
+function cover(v){
+ const {c,w,h,u,x,y,k}=v;
+ if(!bitmap){
+   bitmap=document.createElement("canvas");bitmap.width=overview.width;bitmap.height=overview.height;
+   const g=bitmap.getContext("2d"),r=bitmap.width/w;g.setTransform(r,0,0,r,0,0);
+   for(const {p,t,color,on} of shape){
+    if(!on)continue;
+    const m=document.createElement("canvas");m.width=bitmap.width;m.height=bitmap.height;
+    const a=m.getContext("2d");a.setTransform(r,0,0,r,0,0);a.fillStyle=color;
+    const z=v.v;
+    for(let j=0;j<t.length;j+=3){
+     const i=t[j]*3,b=t[j+1]*3,d=t[j+2]*3;
+     if(j%3072===0)a.beginPath();
+     const ux=p[b+u]-p[i+u],uy=p[b+z]-p[i+z],vx=p[d+u]-p[i+u],vy=p[d+z]-p[i+z];
+     a.moveTo(x+k*p[i+u],y-k*p[i+z]);
+     const q=ux*vy<uy*vx?b:d,o=q===b?d:b;
+     a.lineTo(x+k*p[q+u],y-k*p[q+z]);a.lineTo(x+k*p[o+u],y-k*p[o+z]);a.closePath();
+     if(j%3072===3069||j+3===t.length)a.fill()
+    }
+    g.globalAlpha=.57;g.drawImage(m,0,0,w,h)
+   }
+ }
+ c.clearRect(0,0,w,h);c.drawImage(bitmap,0,0,w,h);
+ const vertical=plane!==2,loc=vertical?x+k*cut:y-k*cut;
+ c.beginPath();if(vertical){c.moveTo(loc,30);c.lineTo(loc,h-17)}else{c.moveTo(13,loc);c.lineTo(w-13,loc)}
+ c.strokeStyle="#fff";c.lineWidth=4;c.stroke();c.strokeStyle="#a62b11";c.lineWidth=1.7;c.stroke();
+ c.beginPath();c.arc(vertical?loc:12,vertical?30:loc,5,0,Math.PI*2);c.fillStyle=c.strokeStyle;c.fill()
+}
+function section({p,t},u,v){
+ const seg=[];
+ function edge(a,b){
+  const d=(cut-p[a+plane])/(p[b+plane]-p[a+plane]);
+  seg.push(p[a+u]+(p[b+u]-p[a+u])*d,p[a+v]+(p[b+v]-p[a+v])*d)
+ }
+ for(let j=0;j<t.length;j+=3){
+  let a=t[j]*3,b=t[j+1]*3,c=t[j+2]*3;
+  const i=p[a+plane]>=cut,k=p[b+plane]>=cut,l=p[c+plane]>=cut;
+  if(i===k&&k===l)continue;
+  if(i!==k)edge(a,b);
+  if(k!==l)edge(b,c);
+  if(l!==i)edge(c,a)
+ }
+ return seg
+}
+function crosses(layers){
+ const out=new Map(),cells=new Map(),step=.017;
+ function bin(a,i,add){
+  let x=a[i],y=a[i+1],r=a[i+2]-x,s=a[i+3]-y;
+  const x2=Math.floor(Math.max(x,x+r)/step),y2=Math.floor(Math.max(y,y+s)/step);
+  for(let m=Math.floor(Math.min(x,x+r)/step);m<=x2;m++)for(let n=Math.floor(Math.min(y,y+s)/step);n<=y2;n++){
+    const key=m*65536+n;
+    if(add){if(!cells.has(key))cells.set(key,[]);cells.get(key).push(x,y,r,s);continue}
+    const g=cells.get(key);if(!g)continue;
+    for(let j=0;j<g.length;j+=4){
+      const u=g[j]-x,v=g[j+1]-y,w=g[j+2],z=g[j+3],d=r*z-s*w;
+      if(Math.abs(d)<1e-15)continue;
+      const p=(u*z-v*w)/d,q=(u*s-v*r)/d;
+      if(!(p>0&&p<1&&q>0&&q<1))continue;
+      const a=x+r*p,b=y+s*p;
+      out.set(Math.round(a*1e4)+","+Math.round(b*1e4),[a,b])
+    }
+  }
+ }
+ for(let l=0;l<layers.length;l++){
+  const a=layers[l];
+  if(l>0)for(let i=0;i<a.length;i+=4)bin(a,i,false);
+  if(l<layers.length-1)for(let i=0;i<a.length;i+=4)bin(a,i,true)
+ }
+ return out
+}
+function draw(){
+ idle=0;if(!shape.length)return;
+ ref=view(overview,plane===1?1:0,2);cover(ref);
+ det=view(detail,plane===0?1:0,plane===2?1:2,scale,dx,dy);
+ const {c,u,v,x,y,k,w,h}=det;c.clearRect(0,0,w,h);
+ const step=[1,2,5,10,20,50,100,200,500,1000].find(a=>a*k>=46000)||1000;
+ const g=step*k/1000;
+ c.beginPath();
+ for(let i=((x%g)+g)%g;i<w;i+=g){c.moveTo(i,0);c.lineTo(i,h)}
+ for(let i=((y%g)+g)%g;i<h;i+=g){c.moveTo(0,i);c.lineTo(w,i)}
+ c.strokeStyle="#e5e3db";c.lineWidth=.7;c.stroke();c.lineCap="round";
+ let pieces=[];
+ for(const o of shape){
+  if(!o.on)continue;
+  const s=section(o,u,v);
+  c.strokeStyle=o.color;c.lineWidth=2.05;c.beginPath();
+  for(let j=0;j<s.length;j+=4){c.moveTo(x+k*s[j],y-k*s[j+1]);c.lineTo(x+k*s[j+2],y-k*s[j+3])}
+  c.stroke();pieces.push(s)
+ }
+ const hits=crosses(pieces);
+ if(el("show").checked)for(const [a,b] of hits.values()){
+   c.beginPath();c.arc(x+k*a,y-k*b,6,0,Math.PI*2);c.strokeStyle="#fff";c.lineWidth=3.6;c.stroke();c.lineWidth=1.8;c.strokeStyle="#ea7120";c.stroke()
+ }
+ c.fillStyle="#fffefb";c.fillRect(8,h-42,g+20,36);
+ c.beginPath();c.moveTo(16,h-18);c.lineTo(16,h-12);c.lineTo(16+g,h-12);c.lineTo(16+g,h-18);c.strokeStyle="#39403c";c.lineWidth=1;c.stroke();
+ c.fillStyle=c.strokeStyle;c.font="12px Arial";c.fillText(step+" mm",16,h-23);
+ el("count").textContent=hits.size+" 处截线交点";document.body.dataset.ready="1"
+}
+function zoom(a,x=0,y=0){
+ const s=clamp(scale*a,.65,32);
+ dx=x+(dx-x)*s/scale;dy=y+(dy-y)*s/scale;scale=s;schedule()
+}
+function dragging(node,start,move){
+ node.onpointerdown=e=>{if(!shape.length)return;node.setPointerCapture(e.pointerId);start(e)};
+ node.onpointermove=e=>{if(node.hasPointerCapture(e.pointerId))move(e)}
+}
+function place(e){if(!ref)return;setCut(plane===2?(ref.y-e.offsetY)/ref.k:(e.offsetX-ref.x)/ref.k)}
+dragging(overview,place,place);
+dragging(detail,e=>drag=[e.clientX-dx,e.clientY-dy],e=>{if(!drag)return;dx=e.clientX-drag[0];dy=e.clientY-drag[1];schedule()});
+detail.onwheel=e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015),e.offsetX-detail.clientWidth/2,e.offsetY-detail.clientHeight/2-4)};
+detail.ondblclick=el("fit").onclick=()=>{dx=dy=0;scale=1;schedule()};
+el("plus").onclick=()=>zoom(1.5);el("minus").onclick=()=>zoom(2/3);
+slider.oninput=()=>setCut(Number(slider.value)/1000);
+el("prev").onclick=()=>setCut(cut-.001);el("next").onclick=()=>setCut(cut+.001);
+el("show").onchange=()=>schedule();
+for(const b of el("axes").children)b.onclick=()=>{if(shape.length)setAxis(+b.dataset.axis)};
+for(const [i,r] of data.entries())pick.add(new Option(r.label,i));
+new ResizeObserver(()=>schedule(true)).observe(overview);
+function select(){document.body.dataset.ready="0";load().catch(e=>{el("count").textContent="载入失败，请用支持 DecompressionStream 的浏览器打开";console.error(e)})}
+pick.onchange=select;select();
+</script></body></html>

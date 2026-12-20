@@ -1,0 +1,46 @@
+{
+  "frames": 1500,
+  "patches": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    8
+  ],
+  "cases": {
+    "stand": 100,
+    "walk": 130,
+    "run": 160,
+    "brake": 60,
+    "turn": 160,
+    "multi": 180,
+    "spin": 90,
+    "strong": 120,
+    "calmRun": 250,
+    "calmStop": 90,
+    "calmIdle": 160
+  },
+  "digestEvery15": "7185135348f7b129b8f51c8da415f8dda23860eedaecf7c720902c05dd84314f",
+  "resourceDigests": {
+    "wasm": "28911cfc04f717789de18490cd29739030f54e1c7e37ea1e2187c2090a77c146",
+    "profile": "7cfa8239e68ce344eab7619dc8c8310e79ac9883f2ac792769aa1c057d72862c",
+    "mesh": "6234a6f4a7bee9c58b83879af7f38f70763560b4e9953ef98a163d6c7dc665ed",
+    "t0": "283d094c02bba899e9fcce0c4162d43fd59e5b264764c81269a4376cb52dc3ae",
+    "t1": "329d472b940063567ca28bcd9a05f213b09dc402f29179f9b9c2e73257de925e",
+    "t2": "98e7fa82028252217c657176c03d47aebf0ee3ecdeaf65931f162f9dca9c12c3",
+    "t3": "2ef709ac44b551ad5796dea46fe76af6b83e46a0eae4f365a055cf47d54b92dd",
+    "t4": "8687846c7cc6b526e49d5b3673af1b76f66492629e34b64448ef2722a160137d",
+    "t5": "40d25db4da35695fe850613abb98cc03286fa6f783cf04c2f8ea5abfae3383f1",
+    "t6": "bb65e9202c3091c7523bef16231c9d80cceb0134e365df438d1ce0d4ee91c872",
+    "t7": "e3cc90f87549be43eef9e54adb6ec38493aa74efcc17c2d995d903c8506cf491",
+    "t8": "eb1ec978d99ece3e96e2a4a2f4bcc18ee876f663f090baff551f30e6583158a0",
+    "t9": "ced89182f5b69fbf6e01c85b8420ea34c0c9f1a5492b489579e34967920302f5",
+    "r3": "0588b38db3f87670665c940229b72e56d739279260e1cccb845e69517d7f5c8e",
+    "r4": "7ec983b5b278d8ac0d22a98cf70b943cd9a6c875f45b94846be775b32a2bd8cb",
+    "r8": "8b47fb2352a282369f5ada5e198dd5e3829e6115a406c6479daa20194a6b5b1b"
+  },
+  "note": "SHA-256 of unpacked inputs. Sample data stays outside this code release."
+}

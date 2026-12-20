@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*.dll
+*.obj
+*.pdb
+*.lib
+*.exp
+*.npz
+*.bytes
+build/
+.venv/
