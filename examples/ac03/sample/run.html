@@ -1,0 +1,1621 @@
+<!doctype html>
+<!--
+MIT License
+
+Copyright (c) 2026 ThreadFit contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+ThreadFit includes WebAssembly modules linked with Zig 0.13.0 runtime support and WASI libc. The compiler, Python, browser, Node.js and Playwright are not shipped. The cutting sample draws its own textile print in ThreadFit/cut/art.js. No external media is needed.
+
+Emscripten emmalloc (MIT)
+Copyright 2018 The Emscripten Authors. All rights reserved.
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+
+=== LICENSE ===
+The MIT License (Expat)
+
+Copyright (c) Zig contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in
+all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+THE SOFTWARE.
+
+
+=== lib/libc/wasi/libc-bottom-half/cloudlibc/LICENSE ===
+Copyright (c) 2015-2017 Nuxi (https://nuxi.nl/) and contributors.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions
+are met:
+1. Redistributions of source code must retain the above copyright
+   notice, this list of conditions and the following disclaimer.
+2. Redistributions in binary form must reproduce the above copyright
+   notice, this list of conditions and the following disclaimer in the
+   documentation and/or other materials provided with the distribution.
+
+THIS SOFTWARE IS PROVIDED BY THE AUTHOR AND CONTRIBUTORS ``AS IS'' AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
+IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE
+ARE DISCLAIMED.  IN NO EVENT SHALL THE AUTHOR OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS
+OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION)
+HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT
+LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY
+OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF
+SUCH DAMAGE.
+
+
+=== lib/libc/wasi/LICENSE ===
+wasi-libc as a whole is multi-licensed under the
+Apache License v2.0 with LLVM Exceptions, the Apache License v2.0, and
+the MIT License. See the LICENSE-APACHE-LLVM, LICENSE-APACHE and LICENSE-MIT
+files, respectively, for details.
+
+Portions of this software are derived from third-party works covered by
+their own licenses:
+
+dlmalloc/                     - CC0; see the notice in malloc.c for details
+emmalloc/                     - MIT; see the notice in emmalloc.c for details
+libc-bottom-half/cloudlibc/   - BSD-2-Clause; see the LICENSE file for details
+libc-top-half/musl/           - MIT; see the COPYRIGHT file for details
+
+wasi-libc's changes to these files are multi-licensed under the
+Apache License v2.0 with LLVM Exceptions, the Apache License v2.0,
+the MIT License, and the original licenses of the third-party works.
+
+
+=== lib/libc/wasi/LICENSE-APACHE ===
+                              Apache License
+                        Version 2.0, January 2004
+                     http://www.apache.org/licenses/
+
+TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+1. Definitions.
+
+   "License" shall mean the terms and conditions for use, reproduction,
+   and distribution as defined by Sections 1 through 9 of this document.
+
+   "Licensor" shall mean the copyright owner or entity authorized by
+   the copyright owner that is granting the License.
+
+   "Legal Entity" shall mean the union of the acting entity and all
+   other entities that control, are controlled by, or are under common
+   control with that entity. For the purposes of this definition,
+   "control" means (i) the power, direct or indirect, to cause the
+   direction or management of such entity, whether by contract or
+   otherwise, or (ii) ownership of fifty percent (50%) or more of the
+   outstanding shares, or (iii) beneficial ownership of such entity.
+
+   "You" (or "Your") shall mean an individual or Legal Entity
+   exercising permissions granted by this License.
+
+   "Source" form shall mean the preferred form for making modifications,
+   including but not limited to software source code, documentation
+   source, and configuration files.
+
+   "Object" form shall mean any form resulting from mechanical
+   transformation or translation of a Source form, including but
+   not limited to compiled object code, generated documentation,
+   and conversions to other media types.
+
+   "Work" shall mean the work of authorship, whether in Source or
+   Object form, made available under the License, as indicated by a
+   copyright notice that is included in or attached to the work
+   (an example is provided in the Appendix below).
+
+   "Derivative Works" shall mean any work, whether in Source or Object
+   form, that is based on (or derived from) the Work and for which the
+   editorial revisions, annotations, elaborations, or other modifications
+   represent, as a whole, an original work of authorship. For the purposes
+   of this License, Derivative Works shall not include works that remain
+   separable from, or merely link (or bind by name) to the interfaces of,
+   the Work and Derivative Works thereof.
+
+   "Contribution" shall mean any work of authorship, including
+   the original version of the Work and any modifications or additions
+   to that Work or Derivative Works thereof, that is intentionally
+   submitted to Licensor for inclusion in the Work by the copyright owner
+   or by an individual or Legal Entity authorized to submit on behalf of
+   the copyright owner. For the purposes of this definition, "submitted"
+   means any form of electronic, verbal, or written communication sent
+   to the Licensor or its representatives, including but not limited to
+   communication on electronic mailing lists, source code control systems,
+   and issue tracking systems that are managed by, or on behalf of, the
+   Licensor for the purpose of discussing and improving the Work, but
+   excluding communication that is conspicuously marked or otherwise
+   designated in writing by the copyright owner as "Not a Contribution."
+
+   "Contributor" shall mean Licensor and any individual or Legal Entity
+   on behalf of whom a Contribution has been received by Licensor and
+   subsequently incorporated within the Work.
+
+2. Grant of Copyright License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   copyright license to reproduce, prepare Derivative Works of,
+   publicly display, publicly perform, sublicense, and distribute the
+   Work and such Derivative Works in Source or Object form.
+
+3. Grant of Patent License. Subject to the terms and conditions of
+   this License, each Contributor hereby grants to You a perpetual,
+   worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+   (except as stated in this section) patent license to make, have made,
+   use, offer to sell, sell, import, and otherwise transfer the Work,
+   where such license applies only to those patent claims licensable
+   by such Contributor that are necessarily infringed by their
+   Contribution(s) alone or by combination of their Contribution(s)
+   with the Work to which such Contribution(s) was submitted. If You
+   institute patent litigation against any entity (including a
+   cross-claim or counterclaim in a lawsuit) alleging that the Work
+   or a Contribution incorporated within the Work constitutes direct
+   or contributory patent infringement, then any patent licenses
+   granted to You under this License for that Work shall terminate
+   as of the date such litigation is filed.
+
+4. Redistribution. You may reproduce and distribute copies of the
+   Work or Derivative Works thereof in any medium, with or without
+   modifications, and in Source or Object form, provided that You
+   meet the following conditions:
+
+   (a) You must give any other recipients of the Work or
+       Derivative Works a copy of this License; and
+
+   (b) You must cause any modified files to carry prominent notices
+       stating that You changed the files; and
+
+   (c) You must retain, in the Source form of any Derivative Works
+       that You distribute, all copyright, patent, trademark, and
+       attribution notices from the Source form of the Work,
+       excluding those notices that do not pertain to any part of
+       the Derivative Works; and
+
+   (d) If the Work includes a "NOTICE" text file as part of its
+       distribution, then any Derivative Works that You distribute must
+       include a readable copy of the attribution notices contained
+       within such NOTICE file, excluding those notices that do not
+       pertain to any part of the Derivative Works, in at least one
+       of the following places: within a NOTICE text file distributed
+       as part of the Derivative Works; within the Source form or
+       documentation, if provided along with the Derivative Works; or,
+       within a display generated by the Derivative Works, if and
+       wherever such third-party notices normally appear. The contents
+       of the NOTICE file are for informational purposes only and
+       do not modify the License. You may add Your own attribution
+       notices within Derivative Works that You distribute, alongside
+       or as an addendum to the NOTICE text from the Work, provided
+       that such additional attribution notices cannot be construed
+       as modifying the License.
+
+   You may add Your own copyright statement to Your modifications and
+   may provide additional or different license terms and conditions
+   for use, reproduction, or distribution of Your modifications, or
+   for any such Derivative Works as a whole, provided Your use,
+   reproduction, and distribution of the Work otherwise complies with
+   the conditions stated in this License.
+
+5. Submission of Contributions. Unless You explicitly state otherwise,
+   any Contribution intentionally submitted for inclusion in the Work
+   by You to the Licensor shall be under the terms and conditions of
+   this License, without any additional terms or conditions.
+   Notwithstanding the above, nothing herein shall supersede or modify
+   the terms of any separate license agreement you may have executed
+   with Licensor regarding such Contributions.
+
+6. Trademarks. This License does not grant permission to use the trade
+   names, trademarks, service marks, or product names of the Licensor,
+   except as required for reasonable and customary use in describing the
+   origin of the Work and reproducing the content of the NOTICE file.
+
+7. Disclaimer of Warranty. Unless required by applicable law or
+   agreed to in writing, Licensor provides the Work (and each
+   Contributor provides its Contributions) on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+   implied, including, without limitation, any warranties or conditions
+   of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+   PARTICULAR PURPOSE. You are solely responsible for determining the
+   appropriateness of using or redistributing the Work and assume any
+   risks associated with Your exercise of permissions under this License.
+
+8. Limitation of Liability. In no event and under no legal theory,
+   whether in tort (including negligence), contract, or otherwise,
+   unless required by applicable law (such as deliberate and grossly
+   negligent acts) or agreed to in writing, shall any Contributor be
+   liable to You for damages, including any direct, indirect, special,
+   incidental, or consequential damages of any character arising as a
+   result of this License or out of the use or inability to use the
+   Work (including but not limited to damages for loss of goodwill,
+   work stoppage, computer failure or malfunction, or any and all
+   other commercial damages or losses), even if such Contributor
+   has been advised of the possibility of such damages.
+
+9. Accepting Warranty or Additional Liability. While redistributing
+   the Work or Derivative Works thereof, You may choose to offer,
+   and charge a fee for, acceptance of support, warranty, indemnity,
+   or other liability obligations and/or rights consistent with this
+   License. However, in accepting such obligations, You may act only
+   on Your own behalf and on Your sole responsibility, not on behalf
+   of any other Contributor, and only if You agree to indemnify,
+   defend, and hold each Contributor harmless for any liability
+   incurred by, or claims asserted against, such Contributor by reason
+   of your accepting any such warranty or additional liability.
+
+END OF TERMS AND CONDITIONS
+
+APPENDIX: How to apply the Apache License to your work.
+
+   To apply the Apache License to your work, attach the following
+   boilerplate notice, with the fields enclosed by brackets "[]"
+   replaced with your own identifying information. (Don't include
+   the brackets!)  The text should be enclosed in the appropriate
+   comment syntax for the file format. We also recommend that a
+   file or class name and description of purpose be included on the
+   same "printed page" as the copyright notice for easier
+   identification within third-party archives.
+
+Copyright [yyyy] [name of copyright owner]
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+	http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+
+=== lib/libc/wasi/LICENSE-APACHE-LLVM ===
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright [yyyy] [name of copyright owner]
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+
+--- LLVM Exceptions to the Apache 2.0 License ----
+
+As an exception, if, as a result of your compiling your source code, portions
+of this Software are embedded into an Object form of such source code, you
+may redistribute such embedded portions in such Object form without complying
+with the conditions of Sections 4(a), 4(b) and 4(d) of the License.
+
+In addition, if you combine or link compiled forms of this Software with
+software that is licensed under the GPLv2 ("Combined Software") and if a
+court of competent jurisdiction determines that the patent provision (Section
+3), the indemnity provision (Section 9) or other Section of the License
+conflicts with the conditions of the GPLv2, you may retroactively and
+prospectively choose to deem waived or otherwise exclude such Section(s) of
+the License, but only in their entirety and only with respect to the Combined
+Software.
+
+
+
+=== lib/libc/wasi/LICENSE-MIT ===
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+
+=== lib/libc/wasi/libc-top-half/musl/COPYRIGHT ===
+musl as a whole is licensed under the following standard MIT license:
+
+----------------------------------------------------------------------
+Copyright © 2005-2020 Rich Felker, et al.
+
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of this software and associated documentation files (the
+"Software"), to deal in the Software without restriction, including
+without limitation the rights to use, copy, modify, merge, publish,
+distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so, subject to
+the following conditions:
+
+The above copyright notice and this permission notice shall be
+included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+----------------------------------------------------------------------
+
+Authors/contributors include:
+
+A. Wilcox
+Ada Worcester
+Alex Dowad
+Alex Suykov
+Alexander Monakov
+Andre McCurdy
+Andrew Kelley
+Anthony G. Basile
+Aric Belsito
+Arvid Picciani
+Bartosz Brachaczek
+Benjamin Peterson
+Bobby Bingham
+Boris Brezillon
+Brent Cook
+Chris Spiegel
+Clément Vasseur
+Daniel Micay
+Daniel Sabogal
+Daurnimator
+David Carlier
+David Edelsohn
+Denys Vlasenko
+Dmitry Ivanov
+Dmitry V. Levin
+Drew DeVault
+Emil Renner Berthing
+Fangrui Song
+Felix Fietkau
+Felix Janda
+Gianluca Anzolin
+Hauke Mehrtens
+He X
+Hiltjo Posthuma
+Isaac Dunham
+Jaydeep Patil
+Jens Gustedt
+Jeremy Huntwork
+Jo-Philipp Wich
+Joakim Sindholt
+John Spencer
+Julien Ramseier
+Justin Cormack
+Kaarle Ritvanen
+Khem Raj
+Kylie McClain
+Leah Neukirchen
+Luca Barbato
+Luka Perkov
+M Farkas-Dyck (Strake)
+Mahesh Bodapati
+Markus Wichmann
+Masanori Ogino
+Michael Clark
+Michael Forney
+Mikhail Kremnyov
+Natanael Copa
+Nicholas J. Kain
+orc
+Pascal Cuoq
+Patrick Oppenlander
+Petr Hosek
+Petr Skocik
+Pierre Carrier
+Reini Urban
+Rich Felker
+Richard Pennington
+Ryan Fairfax
+Samuel Holland
+Segev Finer
+Shiz
+sin
+Solar Designer
+Stefan Kristiansson
+Stefan O'Rear
+Szabolcs Nagy
+Timo Teräs
+Trutz Behn
+Valentin Ochs
+Will Dietz
+William Haddon
+William Pitcock
+
+Portions of this software are derived from third-party works licensed
+under terms compatible with the above MIT license:
+
+The TRE regular expression implementation (src/regex/reg* and
+src/regex/tre*) is Copyright © 2001-2008 Ville Laurikari and licensed
+under a 2-clause BSD license (license text in the source files). The
+included version has been heavily modified by Rich Felker in 2012, in
+the interests of size, simplicity, and namespace cleanliness.
+
+Much of the math library code (src/math/* and src/complex/*) is
+Copyright © 1993,2004 Sun Microsystems or
+Copyright © 2003-2011 David Schultz or
+Copyright © 2003-2009 Steven G. Kargl or
+Copyright © 2003-2009 Bruce D. Evans or
+Copyright © 2008 Stephen L. Moshier or
+Copyright © 2017-2018 Arm Limited
+and labelled as such in comments in the individual source files. All
+have been licensed under extremely permissive terms.
+
+The ARM memcpy code (src/string/arm/memcpy.S) is Copyright © 2008
+The Android Open Source Project and is licensed under a two-clause BSD
+license. It was taken from Bionic libc, used on Android.
+
+The AArch64 memcpy and memset code (src/string/aarch64/*) are
+Copyright © 1999-2019, Arm Limited.
+
+The implementation of DES for crypt (src/crypt/crypt_des.c) is
+Copyright © 1994 David Burren. It is licensed under a BSD license.
+
+The implementation of blowfish crypt (src/crypt/crypt_blowfish.c) was
+originally written by Solar Designer and placed into the public
+domain. The code also comes with a fallback permissive license for use
+in jurisdictions that may not recognize the public domain.
+
+The smoothsort implementation (src/stdlib/qsort.c) is Copyright © 2011
+Valentin Ochs and is licensed under an MIT-style license.
+
+The x86_64 port was written by Nicholas J. Kain and is licensed under
+the standard MIT terms.
+
+The mips and microblaze ports were originally written by Richard
+Pennington for use in the ellcc project. The original code was adapted
+by Rich Felker for build system and code conventions during upstream
+integration. It is licensed under the standard MIT terms.
+
+The mips64 port was contributed by Imagination Technologies and is
+licensed under the standard MIT terms.
+
+The powerpc port was also originally written by Richard Pennington,
+and later supplemented and integrated by John Spencer. It is licensed
+under the standard MIT terms.
+
+All other files which have no copyright comments are original works
+produced specifically for use as part of this library, written either
+by Rich Felker, the main author of the library, or by one or more
+contibutors listed above. Details on authorship of individual files
+can be found in the git version control history of the project. The
+omission of copyright and license comments in each file is in the
+interest of source tree size.
+
+In addition, permission is hereby granted for all public header files
+(include/* and arch/*/bits/*) and crt files intended to be linked into
+applications (crt/*, ldso/dlstart.c, and arch/*/crt_arch.h) to omit
+the copyright notice and permission notice otherwise required by the
+license, and to use these files without any requirement of
+attribution. These files include substantial contributions from:
+
+Bobby Bingham
+John Spencer
+Nicholas J. Kain
+Rich Felker
+Richard Pennington
+Stefan Kristiansson
+Szabolcs Nagy
+
+all of whom have explicitly granted such permission.
+
+This file previously contained text expressing a belief that most of
+the files covered by the above exception were sufficiently trivial not
+to be subject to copyright, resulting in confusion over whether it
+negated the permissions granted in the license. In the spirit of
+permissive licensing, and of not having licensing issues being an
+obstacle to adoption, that text has been removed.
+
+## Example data / 示例数据 / サンプルデータ
+
+The MIT license covers code. AC03 garments, textures, body data, motion references, collision data and their renderings are separate sample assets. You can run and study the demo locally or use the public demo hosted by the rights holder. Redistribution, commercial use of those assets and sublicensing require separate permission.
+
+MIT 许可适用于代码。AC03 的服装、贴图、体模、动作参考、碰撞数据及其渲染图作为独立示例资产，供本地体验和研究，也可在权利人托管的网页中体验。对外分发、商用或另行授权这些资产，请另行取得权利人的许可。
+
+MIT ライセンスの対象はコードです。AC03 の衣装、テクスチャ、トルソー、動作の参照データ、衝突データとその描画は別扱いの資料です。ローカルでの実行と研究、権利者が公開するウェブデモでの体験が可能です。再配布、商用利用、再許諾には権利者の許可が必要です。
+-->
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="data:,"><meta name="description" content="Run, brake and turn in a layered garment. Combine four winds and inspect the moving cloth.">
+<meta name="theme-color" content="#0d1218"><meta property="og:type" content="website">
+<meta property="og:title" content="ThreadFit · Motion and Wind"><meta property="og:description" content="Run, brake and turn in a layered garment. Combine four winds and inspect the moving cloth.">
+<meta property="og:image" content="https://ycwdjb599-hub.github.io/ThreadFit/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://ycwdjb599-hub.github.io/ThreadFit/preview.jpg">
+<meta name="twitter:title" content="ThreadFit · Motion and Wind"><meta name="twitter:description" content="Run, brake and turn in a layered garment. Combine four winds and inspect the moving cloth."><title>ThreadFit · 衣袂风场 AC 03</title><style>*{box-sizing:border-box}html,body{height:100%;margin:0}body{font:14px/1.5 "Microsoft YaHei UI","Microsoft YaHei",sans-serif;color:#38372f;background:#efeae1;--a:#247268;--t:#aa5036;--hair:#e5ded2;--p:#fffdf8;user-select:none;font-variant-numeric:tabular-nums}body,button{letter-spacing:.02em}main{height:100%;display:grid;grid-template-columns:minmax(0,1fr) clamp(322px,24vw,380px);gap:12px;padding:14px}
+#stage,aside{border:1px solid #ded7cb;border-radius:22px;overflow:hidden;position:relative}
+#stage{background:radial-gradient(ellipse at 47% 50%,#fffdf7 0,#f8f4ed 56%,#ebe4d8 112%);isolation:isolate}
+#field,#field canvas{position:absolute;width:100%;height:100%;inset:0;touch-action:none;cursor:grab}#field canvas{pointer-events:none}#field:active{cursor:grabbing}
+header,.status,nav,.pad,#views,footer,#inspect{position:absolute;display:flex;align-items:center}
+header{top:24px;left:26px;gap:12px}.seal{width:39px;height:45px;border:1px solid #ac523a;padding:3px;color:#a5462f;outline:1px solid #b96d51;outline-offset:-5px;font:700 24px/39px KaiTi,serif;text-align:center;border-radius:7px;transform:rotate(-4deg)}
+h1,h2,p{margin:0}h1{font:700 24px/1.25 SimSun,serif;letter-spacing:.14em}small{font:12px/1.3 "Microsoft YaHei UI",sans-serif;color:#80786e;letter-spacing:.05em}
+.status{gap:10px;left:50%;top:28px;transform:translateX(-50%);padding:9px 16px;background:#fffdf9d9;border:1px solid #e4ddd3;border-radius:24px;white-space:nowrap;font:13px/1.4 "Segoe UI",sans-serif}
+i{width:7px;height:7px;border-radius:9px;background:#49897a;box-shadow:0 0 0 3px #4a8c7216}em{border-left:1px solid #ddd5cd;height:13px}#fps{font-weight:650;color:var(--a)}nav{right:20px;top:24px;gap:6px}
+button,kbd{font:inherit;outline-offset:2px;color:inherit;background:#f6f3ec;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+button{padding:8px 11px;cursor:pointer;touch-action:manipulation;transition:background .13s,border-color .13s;font-size:13px}
+button:hover{background:#ebe5d9}button:active,.pad button.on{transform:translateY(1px);background:#dbebe5;color:var(--a)}nav button,#views button,.pad button,kbd{background:#fffdf9e6;border-color:var(--hair);box-shadow:0 2px 5px #58422907}button:disabled{opacity:.48;cursor:default}button.primary{background:var(--a);color:white}button.primary:hover{background:#185d54}
+#views{top:47%;right:20px;flex-direction:column;gap:5px;transform:translateY(-40%)}#views button{width:38px;height:38px;padding:0;font-size:15px}#views span{height:7px}
+.pad{bottom:22px;left:24px;display:grid;grid-template-columns:repeat(3,36px);gap:4px}.pad button{touch-action:none;padding:6px;font-weight:600}.pad button:first-child{grid-column:2}.pad button:nth-child(2){grid-column:1}
+footer{bottom:17px;right:22px;gap:17px;color:#716a60;font-size:12px}kbd{padding:3px 6px;border-radius:5px;font-weight:500}aside{height:100%;overflow:auto;background:var(--p);padding:0 23px;display:flex;flex-direction:column;scrollbar-width:thin}
+section{padding:clamp(14px,2.6vh,29px) 0;border-bottom:1px solid var(--hair)}section:last-child{border:0;flex:1}h2,.rel{display:flex;align-items:center;justify-content:space-between}
+h2{font-size:16px;letter-spacing:.065em;font-weight:650}#angleLabel{color:var(--a)}.weather{display:flex;gap:9%;align-items:center;padding:10px 0 3px}#dial{width:49%;max-width:157px;cursor:crosshair;touch-action:none}#dial svg{display:block;width:100%}text{font-size:12px;fill:#736a5d;text-anchor:middle}.readout{color:#867b70;font-size:12px;line-height:1.8}.readout p{font-size:11px;line-height:1.7;margin-top:10px}
+#windVal{color:#273e39;font:500 41px/1.1 Georgia,serif;letter-spacing:-.02em}
+input[type=range]{width:100%;margin:10px 0 7px;accent-color:var(--a);cursor:pointer}
+.row{display:flex;gap:6px;margin-top:11px}.row button{flex:1;padding:8px 3px}.pres button,.via button{font-size:12px}.row button.on,.toggle.on{color:#155e54;background:#e4f1eb;border-color:#bddad0}.rel{font-size:13px;color:#786d60;margin-top:15px}.rel strong{color:#473e34;font-weight:600}
+#layers{grid-template-columns:1fr 1fr 1fr;font-size:12px;padding-top:14px;row-gap:8px}#layers:not([hidden]){display:grid}#layers label{white-space:nowrap;cursor:pointer}input[type=checkbox]{accent-color:var(--a);vertical-align:-2px}
+.perf{display:grid;grid-template-columns:1fr 1fr;gap:7px;font-size:12px;color:#786d60;margin-top:14px}
+.perf strong{display:block;font:600 23px/1.35 'Segoe UI',sans-serif;color:var(--a)}.perf div+div strong{color:var(--t)}
+#graph{display:block;width:100%;height:40px;margin:9px 0}.note{font-size:11px;color:#7e766b;line-height:1.85}
+#inspect{left:20px;top:102px;display:block;background:#fffef9f5;border:1px solid var(--hair);padding:16px 18px;border-radius:15px;max-height:70%;overflow:auto;width:235px;box-shadow:0 8px 36px #47381a0b;font-size:12px}#inspect[hidden]{display:none}#inspect b{font-size:14px}#inspect p{display:flex;justify-content:space-between;padding:3px 0}#inspect strong{color:var(--t)}#inspect button{float:right;padding:0 7px}
+#curtain{position:absolute;inset:0;background:#f9f5ed;display:grid;place-content:center;gap:14px;text-align:center;color:#775c48}#curtain strong{font:700 24px SimSun;letter-spacing:.2em}#curtain[hidden]{display:none}
+@media(max-height:810px){section{padding:12px 0}.weather{padding:6px 0 0}#dial{width:43%}.row{margin-top:8px}.row button{padding:6px 3px}.rel{margin-top:10px}.perf{margin-top:7px}#graph{height:32px;margin:4px 0}}
+@media(max-width:1160px){nav{top:76px;right:14px}footer span:last-child{display:none}.status{left:auto;transform:none;right:14px;top:22px}}
+@media(max-width:850px){main{grid-template-columns:1fr;grid-template-rows:72vh auto;height:auto;padding:6px}header{top:12px;left:12px;gap:6px}header small,footer,.seal{display:none}h1{font-size:17px}nav{top:54px;font-size:11px}nav button,.status{padding:6px;font-size:11px}.status{top:10px}#views{right:8px}.pad{left:10px;bottom:10px}#inspect{top:94px;left:10px;width:185px}aside{height:auto}#field{touch-action:none}}
+#slots button{font-size:12px;box-shadow:inset 0 -2px var(--wind);padding-inline:0;color:var(--wind);opacity:.68}#slots button.active,#slots button.on{opacity:1}#slots button.on{border:1px solid var(--wind);background:#fffdf7}select{color:#574d41;background:#f6f1e9;border:1px solid #e5ddce;border-radius:8px;padding:0 6px;font-size:12px}#mode{color:#967257}#views{top:44%}#views button{height:34px;width:34px}#views{transform:translateY(-42%)}
+@media(max-height:970px){section{padding:15px 0}.weather{padding:6px 0 0}#dial{width:41%}.row{margin-top:8px}.row button{padding:6px 3px}.rel{margin-top:9px}.perf{margin-top:8px}#graph{height:32px;margin:5px 0}}
+@media(max-height:805px){section{padding:9px 0}.row{margin-top:6px}.row button{padding-block:5px}.weather{gap:12%;padding-top:4px}#dial{max-width:104px}.readout p{margin-top:4px}.note{line-height:1.6}#views button{height:30px}#views{top:47%}#graph{height:26px}.perf{margin-top:5px}input[type=range]{margin:5px 0 1px}}
+@media(max-height:730px){#graph{display:none}#dial{max-width:90px}h2{font-size:14px}.row button{padding-block:4px}#windVal{font-size:31px}}
+</style>
+<body>
+<main>
+<div id="stage">
+ <div id="field"><canvas id="floor"></canvas><canvas id="model"></canvas><canvas id="ink"></canvas></div>
+ <header><div class="seal">衣</div><div><h1>衣袂风场</h1><small>THREADFIT &nbsp; / &nbsp; AC 03</small></div></header>
+ <div class="status"><i></i><b id="action">站立</b><span id="speed">0.00 m/s</span><em></em><span id="fps" title="实际提交的画面帧率，物理按独立的 60 Hz 步长更新">— FPS</span></div>
+ <nav><button id="pause" title="暂停或继续 P">Ⅱ　暂停</button><button id="next" title="暂停后向前一步 .">逐帧</button><button id="reset" title="回到原点 R，保留风场与开关">复位</button></nav>
+ <div id="views"><button data-view="0">正</button><button data-view="1.570796">侧</button><button data-view="3.141593">背</button><button id="hem" title="靠近查看红衫前衣角">襟</button><button id="showForm" title="切换无头体模和鞋子">体</button><button id="whole" title="全身">全</button><span></span><button id="plus">＋</button><button id="minus">−</button><button id="full" title="全屏">⛶</button></div>
+ <div class="pad"><button data-key="KeyW">W</button><button data-key="KeyA">A</button><button data-key="KeyS">S</button><button data-key="KeyD">D</button></div>
+ <footer><span><kbd>Shift</kbd> 跑步</span><span><kbd>空格</kbd> 急停</span><span><kbd>Q</kbd> <kbd>E</kbd> 原地转身</span><span>拖动旋转 · 滚轮缩放</span></footer>
+ <div id="inspect" hidden></div>
+ <div id="curtain"><strong>衣袂风场</strong><span id="load">载入布料解算器…</span></div>
+</div>
+<aside>
+<style>
+#langs{display:flex;align-items:center;justify-content:flex-end;gap:5px;font:12px "Segoe UI",sans-serif;margin:10px 0 2px}
+#langs>a{text-decoration:none;color:#685f53;padding:5px 9px;line-height:1.2;white-space:nowrap;border-radius:20px}
+#langs>a[aria-current]{background:#256c60;color:#fff}
+#langs a:hover,#langs a:focus-visible{text-decoration:underline}
+body:has(#scene) #langs{margin:0 0 -5px}
+html[lang="en"] #views button,html[lang="ja"] #views button{min-width:43px;width:auto;font-size:12px}
+html[lang="en"] #views{align-items:stretch}
+html[lang="en"] h1{font-family:Georgia,serif;letter-spacing:.01em}
+html[lang="en"] button{letter-spacing:0;padding-inline:6px}
+html[lang="en"] aside small,html[lang="en"] .note{letter-spacing:0}
+html[lang="en"] #guide{white-space:normal;text-align:center}
+html[lang="en"] #layers{grid-template-columns:1fr 1fr}
+html[lang="en"] #sharpPresets button{font-size:12px}
+@media(max-width:1100px){#stage .status{top:78px}#stage footer{display:none}}
+@media(max-width:760px){body:has(#scene){display:grid;grid-template-columns:1fr;grid-template-rows:67svh auto;overflow:auto}#main{min-height:420px}#main .float{width:max-content;max-width:98%;flex-wrap:wrap;justify-content:center}#guide{font-size:12px;white-space:normal;text-align:center;width:max-content;max-width:88%}#stage .status{left:14px;transform:none;top:61px;font-size:11px}#stage header{display:none}#stage nav{top:12px;left:14px;right:auto}#stage .pad{bottom:15px;left:15px}}
+</style>
+<div id="langs" role="navigation" aria-label="Language"><a href="?lang=zh" lang="zh-CN">中文</a><a href="?lang=en" lang="en">English</a><a href="?lang=ja" lang="ja">日本語</a></div>
+<script>
+const TF_LANG=([0,1,2][['zh','en','ja'].indexOf(new URL(location.href).searchParams.get('lang')||navigator.language.slice(0,2))]??1);
+const TF_TR=(()=>{
+  const labels={"裁布实验室 03 · ThreadFit":["Cutting Lab 03 · ThreadFit","裁断ラボ 03 · ThreadFit"],"三维布料，按下鼠标拖动划切，右键拖动旋转，滚轮缩放":["Drag to cut, right-drag to orbit and scroll to zoom","ドラッグで切り、右ドラッグで回転、ホイールで拡大縮小"],"裁布实验室":["Cutting Lab","裁断ラボ"],"加载中":["Loading","読み込み中"],"从布外划向另一侧试试":["Start outside the fabric and slice across","布の外から反対側まで切ってみましょう"],"暂停或播放 · 空格":["Pause or play · Space","一時停止・再生　スペース"],"前进一个物理步 · 句号":["One physics step · Period","1ステップ進む　ピリオド"],"逐帧":["Step","コマ送り"],"播放速度":["Playback speed","再生速度"],"1× 原速":["1× Normal","1× 等速"],"重新悬挂 · R":["Hang a fresh sheet · R","掛け直す　R"],"重置":["Reset","リセット"],"全屏":["Fullscreen","全画面"],"布面操作":["Tools","操作"],"回到正面":["Front view","正面へ"],"划切":["Cut","切る"],"牵引":["Grab","つかむ"],"旋转":["Orbit","回転"],"右键旋转 · 滚轮缩放 · 双击还原视角":["Right-drag to orbit · Scroll to zoom · Double-click to reset","右ドラッグで回転、ホイールで拡大縮小、ダブルクリックで戻す"],"演示斜切与慢放":["Watch a slow-motion cut","斜め切りをスロー再生"],"松开布夹":["Unclip","外す"],"落到竹竿":["Drop on rod","竹竿に掛ける"],"物理网格":["Physics mesh","物理メッシュ"],"竹竿碰撞":["Rod contact","竹竿との接触"],"刀刃锋利度":["Blade sharpness","刃の鋭さ"],"只拖布，不开口":["Drag without cutting","切らずに引く"],"未开刃":["Unsharpened","刃なし"],"钝刀":["Dull","鈍い"],"日用刀":["Utility","普通"],"裁布刀":["Shears","裁ち刃"],"划动时观察阻力":["Drag to feel resistance","動かして抵抗を確認"],"面料":["Fabric","生地"],"切换布料":["Choose fabric","生地を選択"],"风速":["Wind speed","風速"],"正面吹":["Front","正面"],"左侧吹":["Left","左"],"背面吹":["Back","背面"],"右侧吹":["Right","右"],"实时数据":["Live stats","計測"],"物理步长 1/60 s":["Step 1/60 s","刻み幅 1/60 秒"],"独立布片":["Pieces","布片"],"自由布片":["Free","自由な布片"],"物理顶点":["Vertices","頂点"],"休眠布片仍会响应接触、抓取、改风和切割":["Sleeping pieces wake on contact, handling, wind changes or cuts","接触、つかみ、風の変化、切断で再開"],"休眠布片 / 休眠点数 ":["Asleep · pieces / points ","休止中の布片 / 頂点 "],"解算 CPU · 每步均值 ":["Solver CPU · mean / step ","CPU 平均 / ステップ "],"最近一刀 · 分段峰值 ":["Last cut · peak segment ","直近の切断・最大区間 "],"当前最大拉伸 · 边长 > 1 mm ":["Peak stretch · edges > 1 mm ","最大伸び・辺長 > 1 mm "],"三角形 / 约束 ":["Triangles / constraints ","三角形 / 拘束 "],"精细接触":["Fine contact","高精度接触"],"标准 · 5 子步":["Standard · 5 substeps","標準・5分割"],"金线标出布边。多刀用标准档，近看两片落布可开精细档。":["Gold marks free edges. Use standard for many cuts, fine for close contact between two pieces.","金色は布端。多く切るときは標準、2枚の接触を近くで見るときは高精度を選びます。"],"需要支持 WebGL 2 的浏览器，请打开硬件加速。":["Enable hardware acceleration in a WebGL 2 browser.","WebGL 2 対応ブラウザでハードウェアアクセラレーションを有効にしてください。"],"阴影缓冲初始化失败":["Cannot initialize shadow buffer","影の初期化に失敗"],"按住左键划切，速度和刀刃都会影响开口":["Drag to cut. Speed and sharpness matter.","左ドラッグで切ります。速さと刃の鋭さで結果が変わります。"],"拖动自由布点，松手后观察回弹":["Grab a free point and release it to see the rebound","自由な点を引いて離すと戻りを確認できます"],"拖动画面旋转，滚轮缩放":["Drag to orbit, scroll to zoom","ドラッグで回転、ホイールで拡大縮小"],"可以继续切断片，或用牵引检查连接":["Cut again or grab a piece to check the seam","さらに切るか、つかんでつながりを確認"],"继续":["Resume","再開"],"暂停":["Pause","停止"],"已暂停":["Paused","一時停止"],"实时解算":["Live","計算中"],"面料数据无效":["Invalid material","生地データが無効"],"暂存空间不足":["Insufficient workspace","作業メモリ不足"],"导入失败":["Import failed","読み込みに失敗"],"无风落杆 · 可以继续切割或牵引":["Calm drop · Keep cutting or pulling","無風で落下・切断やつかみを続けられます"],"已切换为水平释放，风速已归零":["Horizontal release, wind set to zero","水平からの落下に切り替え、風速をゼロにしました"],"布夹已松开":["Clips released","クリップを外しました"],"所有布片已释放，可继续切割":["All pieces released. Keep cutting.","布片をすべて解放しました。引き続き切断できます。"],"求解中断，请重置":["Solver stopped. Reset to restart.","演算停止。リセットしてください"],"已达网格容量，请重置":["Mesh limit reached. Reset to restart.","メッシュ上限。リセットしてください"],"本段未通过网格检查，已保留原拓扑 · ":["Invalid segment, mesh preserved · ","不正な区間。元のメッシュを維持・ "],"未开刃 · 只拖动布面":["Unsharpened · Drag only","刃なし・引くのみ"],"初次切入 · 牵拉 ":["First bite · tension ","切り始め・張力 "],"受力未切开":["Pulled, no cut","引いたが切れず"],"仅拖动 · 未开刃":["Drag only · unsharpened","引くのみ・刃なし"],"网格检查未通过 · ":["Mesh check failed · ","メッシュ検査失敗・ "],"蓄力 ":["Loading ","負荷 "],"拖布 ":["Pull ","引き "],"切入 · 阻力 ":["Cut · drag ","切断・抵抗 "],"斜切演示 · 拖动布面可随时接手":["Diagonal cut · Drag to take over","斜め切り・ドラッグで操作に戻る"],"0.1× 慢放 · 观察切口两侧的真实三角形":["0.1× · Inspect triangles on both sides of the cut","0.1倍・切り口の両側の三角形を確認"],"已切透 · 下半片自由落下":["Severed · Lower piece falling freely","切断完了・下側が自由落下"],"局部切口 · 布面仍相连":["Partial cut · Still connected","部分切断・まだつながっています"],"刀刃只带动了布面":["Blade pulled the fabric without cutting","布が刃に引かれただけです"],"刀路没有切到布面":["The blade missed the fabric","刃が布に触れませんでした"],"布面受力但没有破开，可加快划动或调高锋利度":["No cut. Try moving faster or using a sharper blade.","切れませんでした。速く動かすか刃を鋭くしてください。"],"请靠近一个自由布点":["Move closer to a free point","自由な点に近づけてください"],"已暂停，按逐帧观察牵引":["Paused. Step to inspect the pull.","停止中。コマ送りでつかみを確認"],"风向":["Wind","風向"],"单步待命":["Ready","待機"],"布面休眠":["Asleep","休止中"],"暂停 · 1 步 = 1/60 s":["Paused · Step 1/60 s","停止中・1ステップ 1/60 秒"]," 步 / 秒":[" steps/s"," ステップ / 秒"],"接触设置失败":["Cannot set contact mode","接触設定に失敗"],"精细 · 12 子步":["Fine · 12 substeps","高精度・12分割"],"增加布边接触检查 · 碎片多时开销较大":["Extra edge contact checks cost more with many fragments","端の接触判定を追加。断片が多いと負荷が増えます"],"保留切口 · 已恢复标准接触":["Cuts retained · Standard contact","切り口はそのまま・標準接触"],"浏览器未允许全屏":["Browser blocked fullscreen","全画面表示が許可されていません"],"保留当前切口，已更新面料参数":["Material updated. Cuts retained.","生地を更新しました。切り口は維持します。"],"无法继续运行 · ":["Cannot continue · ","続行できません・ "],"ThreadFit · 衣袂风场 AC 03":["ThreadFit · Wind Studio AC 03","ThreadFit · 風と衣 AC 03"],"衣":["衣","衣"],"衣袂风场":["Wind Studio","風と衣"],"站立":["Idle","待機"],"实际提交的画面帧率，物理按独立的 60 Hz 步长更新":["Submitted frames per second. Physics uses an independent 60 Hz clock.","描画の送信頻度。物理演算は独立した60 Hzです。"],"暂停或继续 P":["Pause or resume P","停止・再開 P"],"Ⅱ　暂停":["Ⅱ　Pause","Ⅱ　停止"],"暂停后向前一步 .":["Advance while paused .","停止中にコマ送り ."],"回到原点 R，保留风场与开关":["Reset position R. Keep wind and controls.","原点に戻る R。風と設定は維持します。"],"复位":["Reset","リセット"],"正":["Front","正面"],"侧":["Side","横"],"背":["Back","背面"],"靠近查看红衫前衣角":["Inspect front hem","上着の前裾を拡大"],"襟":["Hem","裾"],"切换无头体模和鞋子":["Toggle the headless form and shoes","トルソーと靴を表示・非表示"],"体":["Form","体"],"全身":["Full body","全身"],"全":["Fit","全体"]," 跑步":[" Run"," 走る"],"空格":["Space","空白"]," 急停":[" Brake"," 急停止"]," 原地转身":[" Turn"," 旋回"],"拖动旋转 · 滚轮缩放":["Drag to orbit · Scroll to zoom","ドラッグで回転・ホイールで拡大縮小"],"载入布料解算器…":["Loading solver…","ソルバーを読み込み中…"],"环境风 ":["Wind ","環境風 "],"向东":["East","東へ"],"风吹向的方向":["Wind travels toward","風の進む方向"],"北":["N","北"],"东":["E","東"],"南":["S","南"],"西":["W","西"],"米 / 秒":["m/s","m/秒"],"拖动罗盘改变风向":["Drag the compass","方位盤をドラッグ"],"箭头指向风吹去的方向":["Arrow shows airflow","矢印は風の進む方向"],"静风":["Calm","無風"],"按现在的朝向设置环境风，转身后风向不变":["Set wind relative to the current pose. Turning leaves its world direction unchanged.","現在の向きに合わせます。旋回後も風の方向は固定です。"],"侧面吹":["Side","横"],"所选风源的作用区域随身体转动":["The selected wind zone rotates with the body","選んだ風の範囲は体とともに回転"],"上半身":["Upper body","上半身"],"下半身":["Lower body","下半身"],"正视左半侧":["Left in front view","正面から左半分"],"正视右半侧":["Right in front view","正面から右半分"],"多股风":["Mix","複数の風"],"全部停风":["All off","全停止"],"取腰部中心的合成风，分区风在各处的作用不同":["Relative air speed at the waist. Local wind varies by zone.","腰の中心での相対風速。部位によって変わります。"],"腰部合成相对风速":["Relative speed at waist","腰の相対風速"],"动作与布料":["Motion & cloth","動きと布"],"A 版参考":["Reference A","基準 A"],"持续直跑":["Auto-run","連続走行"],"运动迎风":["Airflow","向かい風"],"惯性":["Inertia","慣性"],"显示图层 ﹀":["Layers ﹀","レイヤー ﹀"],"暂停查穿模":["Check contacts","貫通を確認"],"实时开销 ":["Performance ","処理時間 "],"物理 60 Hz":["Physics 60 Hz","物理 60 Hz"],"实时追加解算":["Extra solve","追加演算"],"模拟 CPU 合计":["Simulation CPU","CPU 合計"],"等待实测":["Measuring","計測中"],"单步毫秒 · 含动作、碰撞和网格，不含绘制":["ms per step · motion, collision and mesh, excluding draw","動き、衝突、メッシュを含む1ステップの時間。描画は除外"],"每个物理步更新一次画面 · 步长 1/60 秒":["One visual update per physics step · 1/60 s","1ステップごとに画面更新・刻み幅 1/60 秒"],"布料内存不足":["Insufficient cloth memory","メモリ不足"],"无法载入布料裁片":["Cannot load panels","裁片の読込に失敗"],"网格与裁片版本不一致":["Mesh and panel versions disagree","メッシュと裁片の版が異なります"],"无法分配输入缓冲区":["Cannot allocate input buffer","入力バッファが確保できません"],"绘制数据无效":["Invalid draw data","描画データが無効"],"已释放布料实例":["Cloth instance closed","布インスタンスは解放済み"],"碰撞体参数错误":["Invalid collider","コライダー設定が無効"],"风源参数错误":["Invalid wind source","風源が無効"],"风场输入无效 ":["Invalid wind input ","風の入力が無効 "],"裙 / 身体代理":["Skirt / proxy","スカート / 代理体"],"裙 / 鞋":["Skirt / shoes","スカート / 靴"],"裙 / 外套":["Skirt / coat","スカート / 上着"],"外套 / 身体代理":["Coat / proxy","上着 / 代理体"],"外套 / 中衣":["Coat / inner","上着 / 肌着"],"中衣 / 身体代理":["Inner / proxy","肌着 / 代理体"],"系带 / 裙":["Ties / skirt","ひも / スカート"],"系带 / 外套":["Ties / coat","ひも / 上着"],"系带 / 身体代理":["Ties / proxy","ひも / 代理体"],"动作数据不匹配":["Track mismatch","動作データが一致しません"],"动作轨道 ":["Track ","動作 "]," 不兼容":[" incompatible"," に互換性がありません"],"服装版本不匹配":["Wrong garment version","衣装の版が異なります"],"裙":["Skirt","スカート"],"外套":["Coat","上着"],"中衣":["Inner","肌着"],"系带":["Ties","ひも"]," / 新体模":[" / form"," / トルソー"],"此窗口没有 WebGL 2，请用开启硬件加速的新版 Edge 或 Chrome 打开。":["WebGL 2 unavailable. Use a current Chrome or Edge with hardware acceleration.","WebGL 2 が必要です。Chrome または Edge でハードウェアアクセラレーションを有効にしてください。"],"载入走跑与布料数据　":["Loading tracks ","動作を読み込み中 "],"载入碰撞体与面料…":["Loading colliders and fabric…","衝突体と生地を読み込み中…"],"选择第 ":["Wind ","風源 "]," 股风，单位米每秒":[" · m/s"," ・m/秒"],"吹向":["Toward ","風向 "],"东北":["NE","北東"],"东南":["SE","南東"],"西南":["SW","南西"],"西北":["NW","北西"],"▶　继续":["▶　Resume","▶　再開"],"长裙":["Skirt","スカート"],"腰带":["Sash","帯"],"无头体模":["Form","トルソー"],"鞋子":["Shoes","靴"],"地面":["Floor","床"],"风向箭头":["Airflow","風向"]," 组检测到相交":[" pairs overlap"," 組に重なり"],"13 组未检出相交":["13 pairs clear","13組に重なりなし"],"</b><div class=\"note\">当前帧相交三角面对数 · ":["</b><div class=\"note\">Intersecting triangle pairs · ","</b><div class=\"note\">交差する三角形の組数・ "],"<small>红点标示相交面附近，含遮挡。分别检查穿衣代理和无头体模。未查自交、帧间和全部配饰。</small>":["<small>Red marks show contacts, including hidden ones. Proxy and torso tested separately. Excludes self-contact, between-frame events and some accessories.</small>","<small>赤は隠れた箇所を含む交差位置です。代理体と胴体を別に検査。自己交差、フレーム間、一部装飾は対象外です。</small>"],"物理 ":["Physics ","物理 "]," · 累计丢步 ":[" · dropped "," ・欠落 "],"动作及接触 ":["Motion ","動作と接触 "],"　网格 ":[" Mesh "," メッシュ "],"实时追加受力":["Live forces","追加の外力"],"A 版原始跑姿":["Reference run","基準の走り"],"A 版无迎风":["No headwind","向かい風なし"],"无额外受力":["No extra load","追加負荷なし"],"绘制提交 CPU 约 ":["Draw CPU ≈ ","描画 CPU 約 "]," ms / 帧 · GPU 未计":[" ms/frame · GPU excluded"," ms / フレーム・GPU 除外"],"急停":["Brake","急停止"],"跑步":["Run","走る"],"行走":["Walk","歩く"],"转身":["Turn","旋回"],"　请使用新版 Chrome / Edge。":[" Use a recent Chrome or Edge."," 最新版の Chrome または Edge をお使いください。"],"轻纱":["Gauze","ガーゼ"],"轻透、易扬起":["Airy and light","軽く舞う"],"真丝":["Silk","絹"],"柔滑、有光泽":["Smooth sheen","滑らかな光沢"],"普通棉布":["Cotton","綿"],"原版平挂布样":["Standard hanging swatch","標準の吊り布"],"粗麻布":["Hemp","麻"],"粗纺、折痕较硬":["Coarse and crisp","粗く硬い折り目"],"牛仔布":["Denim","デニム"],"斜纹、挺括":["Firm twill","張りのある綾織"],"厚冬衣":["Winter wool","冬物の厚地"],"蓬厚、回弹小":["Lofty, low rebound","厚く、戻りが小さい"],"床单":["Sheet","シーツ"],"平滑、易舒展":["Smooth, easy to spread","滑らかで広げやすい"],"薄被":["Light quilt","薄掛け布団"],"薄绗缝、缓慢起伏":["Soft rolling folds","緩やかな波"],"厚棉被":["Heavy quilt","厚い綿布団"],"厚绗缝、沉重":["Heavy quilting","厚く重い"]}, selected=document.querySelectorAll('#langs a')[TF_LANG];
+  selected.setAttribute('aria-current','page');
+  document.documentElement.lang=selected.lang;
+  const tr=s=>TF_LANG&&Object.hasOwn(labels,s)?labels[s][TF_LANG-1]:s;
+  function translate(){
+    document.title=tr(document.title);
+    // Do not walk script text (the data chunks are large).
+    const nodes=document.querySelectorAll('header,main,aside,nav,h1,h2,div,p,span,small,label,button,a,select,option,canvas,text,kbd,b,strong,input');
+    for(const el of nodes){
+      for(const attr of ['title','aria-label']) if(el.hasAttribute(attr))el.setAttribute(attr,tr(el.getAttribute(attr)));
+      for(const n of el.childNodes)if(n.nodeType===3&&Object.hasOwn(labels,n.nodeValue))n.nodeValue=tr(n.nodeValue);
+    }
+  }
+  if(TF_LANG)document.addEventListener('DOMContentLoaded',translate,{once:true});
+  return tr;
+})();
+</script>
+
+<section><h2>环境风 <small id="angleLabel">向东</small></h2>
+ <div class="row" id="slots"></div><div class="weather"><div id="dial" role="slider" tabindex="0" aria-label="风吹向的方向" aria-valuemin="0" aria-valuemax="359"><svg viewBox="0 0 144 144"><circle cx="72" cy="72" r="52" stroke="#d6ccbc" fill="none"/><circle cx="72" cy="72" r="46" stroke="#b9b3a5" stroke-width="5" stroke-dasharray="1 5.02" fill="none"/><text x="72" y="13">北</text><text x="136" y="75">东</text><text x="72" y="141">南</text><text x="8" y="75">西</text><g id="needle" fill="#247268"><path d="M72 26 L82 61 L72 55 L62 61 Z"/><path d="M72 52V105" stroke="#247268" stroke-width="3" stroke-linecap="round"/><circle fill="#fdfbf6" cx="72" cy="72" r="6" stroke="#247268" stroke-width="3"/></g></svg></div>
+ <div class="readout"><div id="windVal">2.0</div><span>米 / 秒</span><p>拖动罗盘改变风向<br>箭头指向风吹去的方向</p></div></div>
+ <input id="wind" aria-label="风速" type="range" min="0" max="12" step=".1" value="2">
+ <div class="row pres"><button data-speed="0">静风</button><button data-speed="2">2 m/s</button><button data-speed="5">5 m/s</button><button data-speed="10">10 m/s</button></div>
+ <div class="row via"><button title="按现在的朝向设置环境风，转身后风向不变" data-air="0">正面吹</button><button data-air="1.570796">侧面吹</button><button data-air="3.141593">背面吹</button></div>
+ <div class="row"><select id="zone" title="所选风源的作用区域随身体转动"><option>全身</option><option>上半身</option><option>下半身</option><option>正视左半侧</option><option>正视右半侧</option></select><button id="mix">多股风</button><button id="still">全部停风</button></div><div class="rel"><span title="取腰部中心的合成风，分区风在各处的作用不同">腰部合成相对风速</span><strong id="relative">—</strong></div>
+</section>
+<section><h2>动作与布料<small id="mode">A 版参考</small></h2>
+ <div class="row"><button class="toggle" id="lockRun">持续直跑</button><button class="toggle on" id="air">运动迎风</button><button class="toggle on" id="inertia">惯性</button></div>
+ <div class="row"><button id="layersBtn">显示图层 ﹀</button><button class="primary" id="check">暂停查穿模</button></div>
+ <div id="layers" hidden></div></section>
+<section><h2>实时开销 <small id="hz">物理 60 Hz</small></h2>
+ <div class="perf"><div>实时追加解算<strong id="cloth">—</strong></div><div>模拟 CPU 合计<strong id="total">—</strong></div></div>
+ <canvas id="graph" width="600" height="76"></canvas>
+ <div class="note" id="detail">等待实测</div><div class="note">单步毫秒 · 含动作、碰撞和网格，不含绘制<br>每个物理步更新一次画面 · 步长 1/60 秒<div id="render"></div></div>
+</section>
+</aside></main>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script>const ACTOR={"meshes":[{"name":"Body","n":111486,"mats":[{"name":"Form","region":3,"cull":0,"param":[1.0,1.0,1.0,0.7680000066757202,0.5109999775886536,0.36000001430511475,1.0],"tri":[0,2349432]},{"name":"Cotton","region":4,"cull":0,"param":[1.0,1.0,1.0,0.8420000076293945,0.8100000023841858,0.7739999890327454,1.0],"tri":[2349432,331872]}],"x":[2681304,1337832],"normal":[4019136,668916],"col":[4688052,891888],"uv":[5579940,2675664],"idx":[8255604,668916],"coef":[8924520,1337832],"lining":[10262352,445944]}]},TRACK={"0": {"n": 15372, "type": 4, "frames": 206}, "1": {"n": 34128, "type": 4, "frames": 206}, "2": {"n": 3948, "type": 4, "frames": 206}, "3": {"n": 13232, "type": 2, "frames": 206}, "4": {"n": 17102, "type": 2, "frames": 206}, "5": {"n": 26205, "type": 4, "frames": 206}, "6": {"n": 5600, "type": 4, "frames": 206}, "7": {"n": 4, "type": 4, "frames": 206}, "8": {"n": 801, "type": 2, "frames": 206}, "9": {"n": 34128, "type": 4, "frames": 112}};
+// Bridge for the same C++ solver as the standalone player.
+// Reference motion tracks supply the base pose. Recreate views after memory growth.
+class ClothRuntime {
+  static async load(bytes) {
+    let api;
+    const imports={wasi_snapshot_preview1:{random_get(p,n){
+      // Used only by the WASI runtime during module startup.
+      if(!api)return 1;
+      for(let j=0;j<n;j+=65536)crypto.getRandomValues(new Uint8Array(api.memory.buffer,p+j,Math.min(n-j,65536)));
+      return 0;
+    }}};
+    api=(await WebAssembly.instantiate(bytes,imports)).instance.exports;
+    if(api._initialize)api._initialize();
+    return api;
+  }
+  constructor(api,profile,mesh,substeps=4,hz=60){
+    this.api=api;
+    const copy=(bytes,fn)=>{
+      const size=bytes.byteLength,p=api.fit_alloc(size);
+      if(!p)throw Error(["布料内存不足","Insufficient cloth memory","メモリ不足"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+      try{new Uint8Array(api.memory.buffer,p,size).set(new Uint8Array(bytes));return fn(p,size)}
+      finally{api.fit_free(p)}
+    };
+    this.h=copy(profile,(p,n)=>api.fit_open(p,n,substeps,0,hz));
+    if(!this.h)throw Error(["无法载入布料裁片","Cannot load panels","裁片の読込に失敗"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+    this.hz=hz;
+    this.d=0;this.buf=0;
+    this.parts=Array.from({length:api.fit_parts(this.h)},(_,i)=>({
+      x:api.fit_xyz(this.h,i),dx:api.fit_motion(this.h,i),stats:api.fit_stats(this.h,i),
+      count:api.fit_count(this.h,i),nodes:api.fit_nodes(this.h,i)
+    }));
+    if(mesh){
+      this.d=copy(mesh,(p,n)=>api.fit_draw_open(this.h,p,n,0));
+      if(!this.d){this.close();throw Error(["网格与裁片版本不一致","Mesh and panel versions disagree","メッシュと裁片の版が異なります"][typeof TF_LANG==="undefined"?0:TF_LANG])}
+      this.patches=Array.from({length:api.fit_draw_count(this.d)},(_,i)=>{
+        const r=j=>api.fit_draw_read(this.d,i,j);
+        return {id:i,group:r(0),part:r(1),n:r(2),count:r(3),tri:r(4),colors:r(5),uv:r(6),x:r(7),normal:r(8)};
+      });
+    }
+    this.buf=api.fit_alloc(4*(10+8*64+4*7));
+    if(!this.buf){this.close();throw Error(["无法分配输入缓冲区","Cannot allocate input buffer","入力バッファが確保できません"][typeof TF_LANG==="undefined"?0:TF_LANG])}
+    // Use a stable 4 x 7 float array, independent of WASM memory growth.
+    this.sources=null;
+    this.input=new Float32Array([0,0,0,0,0,0,1,1,1,1]);
+    this.view=null;
+  }
+  get memory(){return this.api.memory.buffer}
+  read(p,n){return new Float32Array(this.memory,p,n)}
+  reset(){this.api.fit_reset(this.h);this.refresh()}
+  refresh(){if(this.d&&this.api.fit_draw_update(this.d,this.h)!==0)throw Error(["绘制数据无效","Invalid draw data","描画データが無効"][typeof TF_LANG==="undefined"?0:TF_LANG])}
+  step(capsules=null){
+    if(!this.h)throw Error(["已释放布料实例","Cloth instance closed","布インスタンスは解放済み"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+    const n=capsules?capsules.length/8:0;
+    if(!Number.isInteger(n)||n>64)throw Error(["碰撞体参数错误","Invalid collider","コライダー設定が無効"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+    if(!this.view||this.view.buffer!==this.memory)this.view=this.read(this.buf,550);
+    this.view.set(this.input,0);if(n)this.view.set(capsules,10);
+    let err;
+    if(this.sources){
+      const amount=this.sources.length/7;
+      if(!Number.isInteger(amount)||amount<1||amount>4)throw Error(["风源参数错误","Invalid wind source","風源が無効"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+      this.view.set(this.sources,522);
+      err=this.api.fit_step_winds(this.h,this.buf,this.buf+40,n,this.buf+522*4,amount);
+    }else err=this.api.fit_step(this.h,this.buf,this.buf+40,n);
+    if(err!==0)throw Error(["风场输入无效 ","Invalid wind input ","風の入力が無効 "][typeof TF_LANG==="undefined"?0:TF_LANG]+err);
+  }
+  close(){
+    if(this.buf)this.api.fit_free(this.buf);if(this.d)this.api.fit_draw_close(this.d);if(this.h)this.api.fit_close(this.h);
+    this.h=this.d=this.buf=0;
+  }
+}
+if(typeof module!=='undefined')module.exports=ClothRuntime;
+'use strict';
+const TAU=2*Math.PI,bound=(n,a,b)=>Math.min(b,Math.max(a,n));
+const ease=x=>(x=bound(x,0,1),x*x*(3-2*x));
+const pairSpec=[[0,5,["裙 / 身体代理","Skirt / proxy","スカート / 代理体"][typeof TF_LANG==="undefined"?0:TF_LANG]],[0,6,["裙 / 鞋","Skirt / shoes","スカート / 靴"][typeof TF_LANG==="undefined"?0:TF_LANG]],[0,1,["裙 / 外套","Skirt / coat","スカート / 上着"][typeof TF_LANG==="undefined"?0:TF_LANG]],[1,5,["外套 / 身体代理","Coat / proxy","上着 / 代理体"][typeof TF_LANG==="undefined"?0:TF_LANG]],[1,4,["外套 / 中衣","Coat / inner","上着 / 肌着"][typeof TF_LANG==="undefined"?0:TF_LANG]],[4,5,["中衣 / 身体代理","Inner / proxy","肌着 / 代理体"][typeof TF_LANG==="undefined"?0:TF_LANG]],[2,0,["系带 / 裙","Ties / skirt","ひも / スカート"][typeof TF_LANG==="undefined"?0:TF_LANG]],[2,1,["系带 / 外套","Ties / coat","ひも / 上着"][typeof TF_LANG==="undefined"?0:TF_LANG]],[2,5,["系带 / 身体代理","Ties / proxy","ひも / 代理体"][typeof TF_LANG==="undefined"?0:TF_LANG]]];
+const zones=[[0,0,0,1],[0,0,3,-2.1],[0,0,-3,3.1],[-3.5,0,0,.5],[3.5,0,0,.5]];
+const tints=['#20786d','#b46442','#586797','#937237'];
+function decodeTrack(a,p,meta,raw,r){
+ const B=new Uint8Array(raw),frame=meta.n*3,n=frame*meta.frames;
+ const dst=a.read(p,n);
+ if(!p||B.length!==n*meta.type)throw Error(["动作数据不匹配","Track mismatch","動作データが一致しません"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+ if(meta.type===4){
+   const v=new Uint32Array(a.memory,p,n);
+   for(let i=0;i<n;i++)v[i]=B[i]|B[n+i]<<8|B[2*n+i]<<16|B[3*n+i]<<24;
+   for(let j=0;j<n;j+=frame)for(let i=j+3;i<j+frame;i++)v[i]+=v[i-3];
+   for(let i=frame;i<n;i++)v[i]+=v[i-frame];
+ }else{
+   const rest=new Float32Array(r),last=new Int16Array(frame);
+   for(let j=0;j<n;j+=frame)for(let i=0;i<frame;i++){
+     const h=j+i; last[i]+=B[h]|B[n+h]<<8;dst[h]=rest[i]+last[i]/25000;
+   }
+ }
+}
+class StepGame{
+ static async build(raw,rt,loader){
+  const api=await rt.load(raw.wasm);
+  const a=new rt(api,raw.profile,raw.mesh,4,60),g=new StepGame(a);
+  for(let [k,m] of Object.entries(raw.track)){
+    const p=api.ac_track(g.avatar,+k,m.n*m.frames);
+    if(!p)throw Error(["动作轨道 ","Track ","動作 "][typeof TF_LANG==="undefined"?0:TF_LANG]+k+[" 不兼容"," incompatible"," に互換性がありません"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+    decodeTrack(a,p,m,await loader('t'+k),m.type===2?await loader('r'+k):null);
+    g.ptr.push(p);
+  }
+  g.reset();
+  return g;
+ }
+ constructor(a){
+   this.a=a;const api=this.api=a.api;
+   this.avatar=api.ac_open(a.h,a.d);if(!this.avatar)throw Error(["服装版本不匹配","Wrong garment version","衣装の版が異なります"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+   this.inspect=api.verify_new();this.out=api.fit_alloc(1024*12);
+   this.ptr=[];
+   this.streams=tints.map((color,k)=>({speed:0,bearing:k*Math.PI/2,color,zone:0}));
+   this.slot=0;this.useWind=this.useInertia=true;
+   a.sources=new Float32Array(28);a.input[8]=1.38;
+ }
+ get wind(){return this.streams[this.slot].speed}
+ set wind(n){this.streams[this.slot].speed=n}
+ get bearing(){return this.streams[this.slot].bearing}
+ set bearing(n){this.streams[this.slot].bearing=n}
+ reset(){
+   this.api.fit_reset(this.a.h);
+   this.count=this.v=this.turn=this.yaw=this.x=this.y=this.fast=this.blend=this.goal=this.prevV=this.prevTurn=this.quiet=0;
+   this.startV=this.startBlend=this.startFast=0;this.timer=18;this.duration=16;
+   this.touch=null;this.awake=false;this.cycle=0;this.pressure=1;this.I=0;this.J=0;this.delta=0;
+   this.tick(null,false,false);this.publish();
+ }
+ field(){
+   let energy=0,x=0,y=0,ceiling=100,active=false;
+   for(let i=0;i<4;i++){
+     const f=this.streams[i],j=7*i,ang=f.bearing+this.yaw;
+     const Z=zones[f.zone],A=this.a.sources;
+     A[j]=Math.sin(ang)*f.speed;A[j+1]=Math.cos(ang)*f.speed;A[j+2]=0;
+     A.set(Z,j+3);active||=f.speed>0;
+     const t=ease(Z[2]*.9+Z[3]),v=f.speed*t;
+     energy+=v*v;ceiling=Math.max(ceiling,v*v);x+=A[j]*t*v;y+=A[j+1]*t*v;
+   }
+   const scale=Math.sqrt(Math.min(1,ceiling/(energy||1))/(energy||1));
+   this.ax=x*scale;this.ay=y*scale;
+   this.relative=Math.hypot(this.ax,this.ay+(this.useWind?this.v:0));
+   return active;
+ }
+ tick(heading,run,brake,spin=0){
+   const t0=performance.now(),api=this.api,a=this.a,go=heading!==null&&!brake;
+   let da=go?Math.atan2(Math.sin(heading-this.yaw),Math.cos(heading-this.yaw)):0;
+   let turn=go?bound(13*da,-8.8,8.8):spin*6.4;
+   this.turn=Math.abs(turn)<.001?0:turn;
+   this.yaw+=this.turn/60;
+   const target=go?(run?3.24:1.19):0;
+   if(target!==this.goal||(brake&&this.duration!==8&&this.v>0)){
+     this.startV=this.v;this.startBlend=this.blend;this.startFast=this.fast;
+     this.goal=target;this.duration=brake?8:16;this.timer=0;
+   }
+   this.timer++;
+   this.v=this.startV+(target-this.startV)*ease(this.timer/this.duration);
+   this.blend=this.startBlend+(+go-this.startBlend)*ease(this.timer/16);
+   this.fast=go?(this.startFast+(+run-this.startFast)*ease(this.timer/16)):this.startFast;
+   if(this.blend>0){
+     const cadence=2/93+(3/112-2/93)*this.fast;
+     this.cycle=(this.cycle+cadence*Math.min(1,this.v/(1.19+2.05*this.fast)))%6;
+     this.I=Math.round(this.cycle*93/2+17)%93;
+     this.J=Math.round(this.cycle*112/3+12)%112;
+   }else{this.cycle=0;this.fast=0}
+   this.x+=Math.sin(this.yaw)*this.v/60;this.y-=Math.cos(this.yaw)*this.v/60;
+   const ambient=this.field();
+   const wr=this.fast*this.blend,ww=this.blend-wr;
+   // The A pair differs only in its coat pressure. Remove the reference contribution
+   // from the apparent flow before integrating the residual. Never change inertia input.
+   const ref=this.useWind?Math.min(this.v,Math.max(0,this.v+this.ay)):0;
+   const desired=(ref/3.24)**2;
+   this.pressure+=.32*(desired-this.pressure);
+   if(Math.abs(this.pressure-desired)<.0001||wr===0)this.pressure=desired;
+   const covered=wr*ref;
+   const changing=(this.blend>0&&this.blend<1)||(wr>0&&ww>0);
+   const force=changing||ambient||(this.useWind&&(this.v-covered>.0001||this.turn!==0))||
+     (this.useInertia&&(this.v!==this.prevV||this.turn!==0||this.prevTurn!==0));
+   // Bypass only the secondary solver when unloaded. Its reference never stops moving.
+   this.quiet=force?0:this.quiet+1;
+   if(force)this.awake=true;
+   if(this.awake&&this.quiet>=100){
+     this.awake=false;this.delta=0;api.fit_reset(a.h);
+   }
+   api.fit_set_root_velocity(a.h,0,-this.v,0);api.fit_set_frame_spin(a.h,0,0,this.turn,0,0,0);
+   api.fit_inertia(a.h,this.useInertia?.45:0,this.useInertia?.40:0);api.fit_motion_air(a.h,this.useWind?3:0);
+   api.ac_pose(this.avatar,this.I,this.J,ww,wr,this.pressure,covered,+this.awake);
+   const t1=performance.now();
+   if(this.awake){
+     a.step();
+     if(this.quiet>52)this.delta=api.ac_settle(this.avatar,1-ease((this.quiet-52)/48));
+   }
+   this.prevV=this.v;this.prevTurn=this.turn;this.count++;
+   const t2=performance.now();
+   this.rigMs=t1-t0;this.solveMs=t2-t1;this.cpuMs=t2-t0;
+ }
+ publish(){
+   const t=performance.now();this.api.ac_draw(this.avatar);this.meshMs=performance.now()-t;
+ }
+ probe(){
+   let t0=performance.now(),api=this.api,h=this.inspect;
+   for(let j of [0,1,2,4,5,6])api.verify_frame(h,this.avatar,j);
+   const rows=pairSpec.map(([i,j,label])=>{
+     const n=api.verify_pair(h,i,j,this.out,1024);
+     return {i,j,label,n,points:n?this.a.read(this.out,Math.min(n,1024)*3).slice():[]};
+   });
+   if(this.checkSkin)rows.push(...this.checkSkin());
+   return this.touch={rows,time:performance.now()-t0,count:this.count};
+ }
+}
+if(typeof module!=='undefined')module.exports=StepGame;
+
+// CPU copy of the visible body vertex path, for the paused intersection check only.
+function skinAudit(o,info,raw){
+ const body=info.meshes.find(m=>m.name==='Body');
+ const ref=([p,n],type)=>new type(raw,p,n/type.BYTES_PER_ELEMENT).slice();
+ const idx=ref(body.idx,Uint16Array),w=ref(body.coef,Float32Array),p=ref(body.x,Float32Array);
+ const draw=body.mats.filter(q=>q.region===3||q.region===4);
+ const ni=draw.reduce((n,q)=>n+q.tri[1]/4,0),api=o.api;
+ const triangles=api.fit_alloc(ni*4),position=api.fit_alloc(body.n*12);
+ let dst=new Int32Array(o.a.memory,triangles,ni),k=0;
+ for(const q of draw){
+  let a=ref(q.tri,Int32Array),l=0;
+  for(let n of a){l+=n;dst[k++]=l}
+ }
+ raw=null;
+ return ()=>{
+   const cage=o.a.read(o.a.patches[5].x,26205*3);
+   const X=o.a.read(position,p.length);
+   for(let i=0;i<X.length;i+=3){
+     let a=3*idx[i],b=3*idx[i+1],c=3*idx[i+2];
+     for(let j=0;j<3;j++)X[i+j]=w[i]*cage[a+j]+w[i+1]*cage[b+j]+w[i+2]*cage[c+j];
+   }
+   api.verify_skin(o.inspect,position,body.n,triangles,ni);
+   return [0,1,4,2].map((i,k)=>{
+     const n=api.verify_pair(o.inspect,i,7,o.out,1024);
+     return {i,j:7,n,label:[["裙","Skirt","スカート"][typeof TF_LANG==="undefined"?0:TF_LANG],["外套","Coat","上着"][typeof TF_LANG==="undefined"?0:TF_LANG],["中衣","Inner","肌着"][typeof TF_LANG==="undefined"?0:TF_LANG],["系带","Ties","ひも"][typeof TF_LANG==="undefined"?0:TF_LANG]][k]+[" / 新体模"," / form"," / トルソー"][typeof TF_LANG==="undefined"?0:TF_LANG],points:n?o.a.read(o.out,Math.min(n,1024)*3).slice():[]};
+   });
+ };
+}
+if(typeof module!=='undefined')module.exports=skinAudit;
+
+// WebGL 2 consumer of the prefab export, including per-camera facial shape keys.
+// Coordinates in the file are converted by ExportAC from Unity to ThreadFit.
+function formRendererGL(gl,compile,info,raw){
+ const sh=compile(`
+ layout(location=8) in vec4 innerColor;out vec4 lining;layout(location=0) in vec3 position; layout(location=1) in vec3 normal;
+ layout(location=2) in vec4 col; layout(location=3) in vec4 att;
+ layout(location=4) in vec4 sideCol; layout(location=5) in vec4 markers;
+ layout(location=6) in vec3 idx; layout(location=7) in vec3 coef;
+ uniform mat3 camera;uniform vec2 scale;uniform float mid;
+ uniform highp sampler2D cage;uniform highp int region;
+ out vec3 world,N,color;out vec4 ab,cd,mask;
+ vec3 joint(float f){int k=int(f);return texelFetch(cage,ivec2(k%256,k/256),0).xyz;}
+ void main(){
+   vec3 p=joint(idx.x)*coef.x+joint(idx.y)*coef.y+joint(idx.z)*coef.z;
+   N=normal;
+   lining=innerColor;world=p;vec3 t=camera*(p-vec3(0.,0.,mid));gl_Position=vec4(t.xy*scale,-.38*t.z,1.);
+   color=col.rgb;ab=att;cd=sideCol;mask=markers;
+ }`,`
+ precision highp float;
+ in vec4 lining;in vec3 world,N,color;in vec4 ab,cd,mask;
+ uniform highp int region;uniform vec3 eye,tint;uniform float wash;
+ out vec4 pixel;
+ float sat(float a){return clamp(a,0.,1.);}
+ float hash21(vec2 p){vec3 a=fract(p.xyx*vec3(.1031,.103,.0973));a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}
+ vec3 lin(vec3 c){return pow(max(vec3(.00001),c),vec3(2.2));}
+ vec3 paper(vec3 c){return pow(max(vec3(.000001),c),vec3(.454545));}
+ vec4 finish(vec3 c){return vec4(paper(clamp(c*tint,0.,1.)),1.);}
+ vec3 ramp(float t,float a,float b,vec3 p,vec3 q,vec3 r,vec3 s){return t<a?mix(p,q,sat(t/a)):(t<b?mix(q,r,(t-a)/(b-a)):mix(r,s,sat((t-b)/(1.-b))));}
+ void main(){
+  vec3 n=normalize(N);if(dot(n,eye)<0.)n=-n;
+  float nv=sat(abs(dot(n,eye)));
+  vec2 px=gl_FragCoord.xy;
+  float grain=(hash21(floor(px))-.5)*.4+(hash21(floor(px/2.35))-.5)*.29;
+  float spread=(hash21(floor(vec2(-world.x,world.z)*51.-world.y*13.))-.5)*.18;
+  vec3 rgb=color;
+  if(region==3&&cd.y>.01&&cd.z>.01)rgb=cd.xyz;
+  if(region==3&&ab.x>0.&&ab.x<1.)rgb=ab.x<.055||ab.x>.916?vec3(.076,.082,.074):vec3(.1,.108,.098);
+  vec3 bias=vec3(0.);float bend=.001,noiseAmt=.026,w=.012;
+  if(region>=3&&region<=5){bias=vec3(.0004,.0018,.0003);bend=.005;w=.014;}
+  vec3 pigment=lin(paper(rgb)+bias+vec3(.94,.994,1.055)*(bend*dot(n,vec3(-.28,-.25,.606))+grain*noiseAmt+spread*w));
+  float val=nv+.19*dot(n,vec3(-.30,-.15,.94));
+  vec3 skin=ramp(val,.36,.78,vec3(.79,.63,.53),vec3(.93,.828,.78),vec3(1.063,1.045,1.034),vec3(1.15,1.145,1.138));
+  if(region==4)skin=ramp(val,.44,.82,vec3(.62,.61,.60),vec3(.805,.79,.778),vec3(.94,.935,.93),vec3(1.04));
+  vec3 body=pigment*mix(vec3(1.),skin,wash);
+  vec3 result=body;
+  if(region==3)result*=mix(vec3(1.),vec3(.35,.058,.019),sat(mask.x));
+  if(region==3&&ab.y>0.){
+    float sun=max(dot(n,vec3(.532,-.627,.568)),dot(n,vec3(-.385,-.577,.721)));
+    result*=mix(1.,mix(mix(.861,1.024,smoothstep(-.177,.31,sun)),.54+.45*sat(sun+.1),.152),sat(ab.y));
+  }
+  if((region==3||region==4)&&lining.w>.001){
+    float value=.983+.023*nv+.015*dot(n,vec3(-.4,-.3,.7));
+    vec3 thread=lining.rgb*value+grain*.052+spread*.035;
+    result=mix(result,lin(thread),smoothstep(.2,.8,lining.w));
+  }
+  pixel=finish(result);
+ }`);
+ const U={};for(const n of 'camera scale mid cage region eye tint wash'.split(' '))U[n]=sh.loc(n);
+ const get=([p,n],T=Uint8Array)=>new T(raw,p,n/T.BYTES_PER_ELEMENT);
+ const nodes=[];
+ for(let m of info.meshes){
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   function attr(k,ref,dim,kind,normalized=false,stride=0,offset=0,existing=null){
+     let b=existing||gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);
+     if(!existing)gl.bufferData(gl.ARRAY_BUFFER,get(ref),k?gl.STATIC_DRAW:gl.DYNAMIC_DRAW);
+     gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,dim,kind,normalized,stride,offset);return b;
+   }
+   const xyz=attr(0,m.x,3,gl.FLOAT);attr(1,m.normal,3,gl.SHORT,true);attr(2,m.col,4,gl.HALF_FLOAT);
+   let uv=attr(3,m.uv,4,gl.HALF_FLOAT,false,24);for(let i=1;i<=2;i++)attr(i+3,m.uv,4,gl.HALF_FLOAT,false,24,i*8,uv);
+   if(m.lining)attr(8,m.lining,4,gl.UNSIGNED_BYTE,true);if(m.idx){attr(6,m.idx,3,gl.UNSIGNED_SHORT);attr(7,m.coef,3,gl.FLOAT)}
+   const ni=m.mats.reduce((n,t)=>n+t.tri[1]/4,0),tris=new Uint32Array(ni);let offset=0;
+   const node={vao,name:m.name,mats:m.mats,shift:[0,0,0]};
+   for(let mat of m.mats){
+     const t=get(mat.tri,Int32Array);mat.offset=offset*4;mat.count=t.length;
+     let prev=0;for(let i=0;i<t.length;i++)tris[offset++]=(prev+=t[i]);
+     mat.tint=mat.param.slice(0,3);mat.ink=mat.param.slice(3,6);
+   }
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,tris,gl.STATIC_DRAW);
+   nodes.push(node);
+ }
+ gl.bindVertexArray(null);raw=null;
+ const tex=gl.createTexture(),pixels=new Float32Array(256*103*3);
+ gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);gl.texStorage2D(gl.TEXTURE_2D,1,gl.RGB32F,256,103);
+ for(let q of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,q,gl.NEAREST);
+ gl.activeTexture(gl.TEXTURE0);
+ function upload(a){
+   gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,tex);pixels.set(a.read(a.patches[5].x,26205*3));
+   gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,false);
+   gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,256,103,gl.RGB,gl.FLOAT,pixels);gl.activeTexture(gl.TEXTURE0);
+ }
+ function paint(o,s,cam,sx,sy){
+   if(s.hidden.has(4))return;
+   gl.useProgram(sh.p);gl.uniform1i(U.cage,1);
+   gl.uniformMatrix3fv(U.camera,false,cam);gl.uniform2f(U.scale,sx,sy);gl.uniform1f(U.mid,s.z);
+   gl.uniform3f(U.eye,cam[2],cam[5],cam[8]);
+   gl.depthFunc(gl.LEQUAL);
+   for(const m of nodes){
+     gl.bindVertexArray(m.vao);
+     for(const q of m.mats){
+
+       if(q.cull){gl.enable(gl.CULL_FACE);gl.cullFace(q.cull===2?gl.FRONT:gl.BACK)}else gl.disable(gl.CULL_FACE);
+       gl.uniform1i(U.region,q.region);gl.uniform3fv(U.tint,q.tint);gl.uniform1f(U.wash,q.param[6]);
+       gl.drawElements(gl.TRIANGLES,q.count,gl.UNSIGNED_INT,q.offset);
+     }
+   }
+   gl.disable(gl.CULL_FACE);gl.depthFunc(gl.LESS);gl.bindVertexArray(null);
+ }
+ return {upload,paint};
+}
+
+const $=id=>document.getElementById(id),all=s=>Array.from(document.querySelectorAll(s));
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x)),rad=Math.PI/180;
+function scene(canvas,texture,info,verticesBuffer){
+ const gl=canvas.getContext('webgl2',{alpha:true,antialias:true,depth:true,powerPreference:'high-performance'});
+ if(!gl)throw Error(["此窗口没有 WebGL 2，请用开启硬件加速的新版 Edge 或 Chrome 打开。","WebGL 2 unavailable. Use a current Chrome or Edge with hardware acceleration.","WebGL 2 が必要です。Chrome または Edge でハードウェアアクセラレーションを有効にしてください。"][typeof TF_LANG==="undefined"?0:TF_LANG]);
+ const unit=(a,b,c)=>{let l=Math.hypot(a,b,c)||1;return [a/l,b/l,c/l]};
+ function compile(vs,fs){
+   const shader=(kind,source)=>{
+    const a=gl.createShader(kind);gl.shaderSource(a,'#version 300 es\n'+source);gl.compileShader(a);
+    if(!gl.getShaderParameter(a,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(a));return a;
+   };
+   const p=gl.createProgram();gl.attachShader(p,shader(gl.VERTEX_SHADER,vs));gl.attachShader(p,shader(gl.FRAGMENT_SHADER,fs));
+   gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p));
+   const loc=name=>gl.getUniformLocation(p,name);return {p,loc};
+ }
+ const main=compile(
+ 'layout(location=0) in vec3 xyz;layout(location=1) in vec3 normal;layout(location=2) in vec4 color;layout(location=3) in vec2 texcoord;'+
+ 'uniform mat3 camera;uniform vec3 center,move;uniform vec2 scale;out vec3 N;out vec4 C;out vec2 UV;out vec3 world;'+
+ 'void main(){world=xyz+move;vec3 t=camera*(world-center);gl_Position=vec4(t.xy*scale,-.38*t.z,1.);N=camera*normal;C=color;UV=texcoord;}',
+ 'precision highp float;uniform sampler2D textile;uniform int layer;in vec3 N;in vec4 C;in vec2 UV;in vec3 world;out vec4 pixel;'+
+ 'float grain(vec2 p){vec3 a=fract(p.xyx*.1031);a+=dot(a,a.yzx+33.33);return fract((a.x+a.y)*a.z);}'+
+ 'void main(){vec3 n=N*inversesqrt(max(dot(N,N),.000001));if(n.z<0.)n=-n;vec3 c=C.rgb;vec3 vz=texture(textile,UV).rgb;'+
+ 'if(C.a>0.0){c*=mix(vec3(1.),vz,C.a);if(layer==0)c=mix(c,vec3(.993,.914,.819),.07);if(layer==1)c=c*vec3(.997,.942,.944);}'+
+ 'float l=dot(n,normalize(vec3(-.46,.64,.74)));float light=clamp(.78+.246*l+.04*n.y,.64,1.045);float edge=1.-abs(n.z);'+
+ 'float e=pow(edge,3.);if(layer==7||layer==4){light=.91+.135*l+.025*n.y;}'+
+ 'vec3 shade=mix(vec3(.74,.63,.58),vec3(1.),clamp((light-.62)*2.64,0.,1.));'+
+ 'vec3 col=c*light*mix(vec3(1.),shade,.18)+vec3(.065,.057,.044)*pow(max(0.,l),7.);'+
+ 'col*=1.-e*(layer==7?.105:.226);col+=.006*(grain(gl_FragCoord.xy)-.5);pixel=vec4(col,1.);}');
+ gl.useProgram(main.p);
+ const U={};for(let k of ['camera','center','move','scale','layer','textile'])U[k]=main.loc(k);
+ const tex=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tex);gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL,true);
+ gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,texture);
+ gl.generateMipmap(gl.TEXTURE_2D);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);
+ gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MAG_FILTER,gl.LINEAR);
+ gl.uniform1i(U.textile,0);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0);
+ function make(n,idx,colors,uv,xyz,normal,dynamic=false){
+   const vao=gl.createVertexArray();gl.bindVertexArray(vao);
+   const buffers=[];
+   for(const [data,dim] of [[xyz,3],[normal,3],[colors,4],[uv,2]]){
+      const i=buffers.length,b=gl.createBuffer();buffers.push(b);
+      gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,data,i<2&&dynamic?gl.DYNAMIC_DRAW:gl.STATIC_DRAW);
+      gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,dim,i===2?gl.UNSIGNED_BYTE:gl.FLOAT,i===2,0,0);
+   }
+   const indices=gl.createBuffer();buffers.push(indices);
+   gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,indices);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,idx,gl.STATIC_DRAW);
+   gl.bindVertexArray(null);const count=idx.length;
+   return {update:(x,y)=>{for(let i=0;i<2;i++){
+     gl.bindBuffer(gl.ARRAY_BUFFER,buffers[i]);gl.bufferSubData(gl.ARRAY_BUFFER,0,i?y:x);
+   }},draw:(layer)=>{gl.uniform1i(U.layer,layer);gl.bindVertexArray(vao);gl.drawElements(gl.TRIANGLES,count,gl.UNSIGNED_INT,0)},
+    close(){for(const b of buffers)gl.deleteBuffer(b);gl.deleteVertexArray(vao)}};
+ }
+ let parts=[],actor;const formRenderer=formRendererGL(gl,compile,info,verticesBuffer);verticesBuffer=null;
+ const floor=$('floor'),ink=$('ink'),ctx=floor.getContext('2d'),pen=ink.getContext('2d');
+ function set(a){
+   actor=a;
+   formRenderer.upload(a);parts=a.patches.filter(m=>m.id!==5&&m.id!==7).map(m=>{
+      const f=(ptr,size=m.n*3)=>a.read(ptr,size);
+      const b=make(m.n,new Uint32Array(a.memory,m.tri,m.count),new Uint8Array(a.memory,m.colors,m.n*4),f(m.uv,2*m.n),f(m.x),f(m.normal),true);
+      b.m=m;return b;
+   });
+ }
+ function vertices(){formRenderer.upload(actor);for(let p of parts){let m=p.m;p.update(actor.read(m.x,m.n*3),actor.read(m.normal,m.n*3))}}
+ function paint(s,o){
+    const W=canvas.clientWidth,H=canvas.clientHeight,dpi=clamp(devicePixelRatio,1,2);
+    if(W<1||H<1)return;
+    if(canvas.width!==Math.round(W*dpi)||canvas.height!==Math.round(H*dpi)){
+        floor.width=ink.width=canvas.width=Math.round(W*dpi);
+        floor.height=ink.height=canvas.height=Math.round(H*dpi);
+    }
+    const a=s.yaw-o.yaw,h=s.tilt, c=Math.cos(a),p=Math.sin(a),x=Math.cos(h),y=Math.sin(h);
+    const span=s.span*Math.max(1,.59*H/W),pitch=H/span;
+    const cam=[c,-p*y,p*x,p,c*y,-c*x,0,x,y];
+    const mid=W*.5,origin=H*.5+s.z*x*pitch;
+    const project=(u,v,w)=>[mid+(c*u+p*v)*pitch,origin-(-p*y*u+c*y*v+x*w)*pitch];
+    gl.useProgram(main.p);gl.viewport(0,0,canvas.width,canvas.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.uniformMatrix3fv(U.camera,false,cam);gl.uniform3f(U.center,0,0,s.z);
+    gl.uniform2f(U.scale,2*H/(span*W),2/span);gl.uniform3f(U.move,0,0,0);
+    for(const b of parts)if(!s.hidden.has(b.m.group))b.draw(b.m.group);
+    formRenderer.paint(o,s,cam,2*H/(span*W),2/span);
+    ctx.setTransform(dpi,0,0,dpi,0,0);ctx.clearRect(0,0,W,H);
+    pen.setTransform(dpi,0,0,dpi,0,0);pen.clearRect(0,0,W,H);
+    const cy=Math.cos(s.yaw),sy=Math.sin(s.yaw);
+    function line(q,a,b){q.moveTo(a[0],a[1]);q.lineTo(b[0],b[1])}
+    if(s.grid&&Math.abs(y)>.025){
+      ctx.save();ctx.translate(mid,origin);ctx.scale(pitch,-y*pitch);ctx.rotate(-s.yaw);
+      const k=6,A=o.x%1,B=o.y%1;
+      for(let q=0;q<2;q++){
+        ctx.beginPath();
+        for(let i=-k;i<k;i++){
+          let d=i+q*.5;
+          line(ctx,[d-A,-k],[d-A,k]);line(ctx,[-k,d-B],[k,d-B]);
+        }
+        ctx.strokeStyle=q?'#a9947d2c':'#a9947d3b';ctx.lineWidth=.0025;ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(0,0,.84,0,TAU);ctx.strokeStyle='#93714a66';ctx.lineWidth=.004;ctx.stroke();
+      ctx.rotate(o.yaw);ctx.fillStyle='#a66948ba';
+      ctx.beginPath();ctx.moveTo(0,-.885);ctx.lineTo(-.028,-.817);ctx.lineTo(.028,-.817);ctx.fill();ctx.restore();
+      ctx.globalCompositeOperation='destination-in';
+      let fade=ctx.createLinearGradient(0,0,0,H);fade.addColorStop(.23,'#0000');fade.addColorStop(.74,'#000e');fade.addColorStop(1,'#0008');ctx.fillStyle=fade;ctx.fillRect(0,0,W,H);ctx.globalCompositeOperation='source-over';
+    }
+    function ellipse(px,py,width,height,opacity){
+      ctx.save();ctx.translate(px,py);ctx.scale(width,height);let grad=ctx.createRadialGradient(0,0,.05,0,0,1);grad.addColorStop(0,'rgba(79,53,33,'+opacity+')');grad.addColorStop(1,'#795d4200');ctx.fillStyle=grad;ctx.fillRect(-1,-1,2,2);ctx.restore()
+    }
+    if(!s.hidden.has(5)){
+      ellipse(mid,origin,pitch*.47,pitch*(.045+.22*Math.abs(y)),.15);
+      const shoe=actor.read(actor.patches[6].x,4000*3);
+      for(let start of [3360,3680]){
+        let xx=0,yy=0,zz=0;
+        for(let k=start;k<start+320;k+=8){xx+=shoe[3*k];yy+=shoe[3*k+1];zz+=shoe[3*k+2]}
+        const xy=project(xx/40,yy/40,0);
+        ellipse(...xy,pitch*.15,pitch*(.014+.082*Math.abs(y)),.35/(1+zz*.44))
+      }
+    }
+    if(s.arrows)for(const flow of o.streams)if(flow.speed>.01){
+      const u=Math.sin(flow.bearing+s.yaw),v=Math.cos(flow.bearing+s.yaw);
+      ctx.save();ctx.translate(mid,origin);ctx.scale(pitch,-pitch*Math.max(.09,y));ctx.rotate(Math.atan2(v,u));ctx.lineCap='round';
+      ctx.strokeStyle=flow.color+'c0';ctx.lineWidth=.009;
+      for(let i of [-1,1])for(let b of [-.31,0,.31]){
+        const start=i*.985+.06*Math.abs(b);let len=.18+.15*flow.speed/10;
+        ctx.beginPath();line(ctx,[start-len,b],[start+len*.55,b]);ctx.stroke();
+        ctx.beginPath();ctx.moveTo(start+len*.55-.055,b-.028);ctx.lineTo(start+len*.55,b);ctx.lineTo(start+len*.55-.055,b+.028);ctx.stroke();
+      }
+      ctx.restore();
+    }
+    if(s.mark&&o.touch&&o.count===o.touch.count){
+        pen.fillStyle='rgba(207,51,29,.57)';
+        for(let r of o.touch.rows)for(let i=0;i<r.points.length;i+=3){
+          let [X,Y]=project(r.points[i],r.points[i+1],r.points[i+2]);pen.beginPath();pen.arc(X,Y,3,0,TAU);pen.fill();
+        }
+    }
+ }
+ return {set,vertices,paint};
+}
+
+// The original AC03 renderer, UI and solver remain in the host HTML.
+// Only this resource loader replaces the embedded Base64 assets.
+const tfParts={"wasm":[["8ca105272b5c7edc779f51e14b22f82cc98b139d2079d03009751ca565fdea21",66801]],"profile":[["872532c29d0cd9c80c3e73d8eaaec376a06d1d3e115022bb226b49188c460934",2983971]],"mesh":[["340ba0c8efab30531827fc8a942b87bea47f7e2c4cf4f431584a4c7b5309a571",1544124]],"texture":[["a3cdb79a6f3d41f5f92000ea63fad5275b2f88eec422911d4d2613f869d06a24",6291456],["31b4ccbbff05939cca04c0362bc97f9fa3c52139301d31e6ac39e2320360a5e3",1626706]],"actor":[["73337ea162c6ddfb6c4e0bd992871909a93880152e4fe6ddcbd49b5ca9c19091",5297870]],"r3":[["38774937646b753bfe0a6aed68424c8cd8753148b3ea2d420c78b74d716566b6",109972]],"r4":[["90988cca25c78acf9c9485c54acf27d251912dd7721b9c1c1bad29b181250420",174830]],"r8":[["805177ea50130fa5c59e8e438b3b72a9c8f76769d0081930e0a22793a40e1498",6191]],"t0":[["7361ec9ac8643036cc5b646c4fab9ac926aa177113d1b8aa5149fcba1f92700d",6291456],["b35f2059bea55498018f07e3b278171e28e297585b2278f516500bd52fb9276c",6291456],["c7d7e9e497538b473ba70c7d52a01cf470e7019f54791a35cd0b10ae23acfc5b",6291456],["b3b66450f7f96e3bcf5efb4932be59b84b7ac5f80669fb3a66b93d0e01301348",4848416]],"t1":[["2718965c8423297ff648b58f3746c17e567a2c0dd048cf4bb9a6c8e4a469b500",6291456],["e35e393ced1a9bc9326d14d73345981207a3027754ac54aadcde43824493e8b3",6291456],["92c80649f4addde13c0943182970ad8b544b4fd9038be2446f274bd0dded86c9",6291456],["342297db8d6daad44c5f4fb679eb6f4d6bbe883666900cedb3def1164f6af0b3",6291456],["8d577b5f3f6d9096eb1ae62ac41520449bf44794acf132ed3991e50c9f9b3b8d",6291456],["3b270cf354fba05e14846ab3a2b9c4f95e48bdef9f2f20b4be147b31695909e8",6291456],["6c2b7ae5970289e3672d1b113956816800162243e14208ddc111b0960daef7f7",6291456],["3f4a24fae5b036997a4cd37100e6bbe3d511b7d74d7f7901a4a9f1faa891145d",2016193]],"t2":[["c080c8f9fd6e5a7ffb343f66a049d11a1e669028dc5bedc3b2f065ae6a88ef0a",4673895]],"t3":[["916cb609c1eb70be80496aa87f90e834d4b3ac5d783e768487f99cd97d192045",2639329]],"t4":[["dd5e96484491b52d455e4c79b552b3e7a014d16c56d8c634bf486fccc41c5f17",6291456],["0e5346b8c90fa05fe41facd6c65b91d9e6955824f6f68d67274216ec84ca4aad",171950]],"t5":[["359503eae83c11afbb536771991953586d80a00ef7cab36de63e616af7fe2e26",6291456],["1cdd96140e8592aca291202a24c07cdb10ac9f466502a250760d6e84defbc1ed",6291456],["b5829a5f35413a28482694dd24b6485d7d51cab495ca59bb6a08d412ad5ce460",6291456],["9e55f9e506610cae743736e02592ac07c34d03b214f94790dc869bebbb11ab23",6291456],["116a2f546e42814e35f013975731eeab27cf765e70d7fb3dcc2f1a9729914d82",6291456],["d29e5a09fc509e118451bc09155af41bb9da488b5122cbae7fc7d9fdfa7dbd3c",6291456],["4253899a6b26328fd9fc59b5f9baba200c0d1db72cf30409aa607c763a9fe5e4",1213921]],"t6":[["4d3ad27683795a2784a461b9dc2b6add5fd42b37891d60a4f8387895465f70d7",6291456],["fbea0b220d6977f08748fb0b93f9e6b49af2ead5b0e1fcf68eb91181af2b9fe3",434886]],"t7":[["e37e426c177b5a0050a839c13ea3b35a729f429828d9cbea645a7df9f88cc906",44]],"t8":[["e99133e03448734a164aa2ee807d67e72ed4874411d94877af87d3fe8e417b84",233244]],"t9":[["453ad4df02de14556d1fe03dcd49e3451f0933ba541169cb19fdf001e762e74f",6291456],["cdae1589a9ce016680b41897394deef8e1acc3d7b926a874e595b0c9820ea31a",6291456],["0b411308cbe8742fd501c25635b2835d58443f068eefedbc9edc148e0026077d",6291456],["7547a1c1a191e08dc33e6326305776a3c0fb917d985f4b5c771dd037a0b576a3",6291456],["94c7d631c05414662158bcc8ea0efa59b6eb4a4a0c976f366e146ffd2bea12aa",646476]]};
+const tfLocale=['zh','en','ja'].indexOf((new URL(location.href).searchParams.get('lang')||navigator.language).slice(0,2));
+const tfText=(zh,en,ja)=>[zh,en,ja][Math.max(0,tfLocale)];
+const tfFiles=Object.values(tfParts).flat();
+const tfTotal=tfFiles.reduce((s,x)=>s+x[1],0);
+let tfDone=0;
+// Offline study edition. A local file chooser grants access only to the selected
+// directory. Read the expected content-addressed blocks, never upload any file.
+const tfLocal = new Map();
+async function tfPickDirectory(){
+ const label=document.createElement('button'), input=document.createElement('input');
+ input.type='file';input.webkitdirectory=true;input.multiple=true;input.hidden=true;
+ label.textContent=tfText('选择 data 文件夹','Choose the data folder','data フォルダーを選ぶ');
+ label.style.cssText='background:#186e65;color:white;margin:auto;padding:12px 26px';
+ $('load').textContent=tfText('请选择 run.html 旁的 data 文件夹，仅在本地读取。','Select data next to run.html. All files stay on your device.','run.html と同じ場所の data を選択します。ローカルでのみ読み込みます。');
+ $('curtain').append(label,input);
+ label.onclick=()=>input.click();
+ await new Promise(resolve=>{
+  input.onchange=()=>{
+   const selected=new Map(Array.from(input.files, f=>[f.name,f]));
+   const missing=tfFiles.find(([h,n])=>selected.get(h+'.bin')?.size!==n);
+   if(missing){
+    $('load').textContent=tfText('缺少数据或文件大小不符，请重新选择 data 文件夹。','Missing or incomplete files. Select the matching data folder.','ファイルが不足しています。正しい data フォルダーを選択してください。');
+    input.value='';return;
+   }
+   for(const [h] of tfFiles)tfLocal.set(h,selected.get(h+'.bin'));
+   label.remove();input.remove();resolve();
+  };
+ });
+}
+async function tfRequest([hash,size]){
+ const url='data/'+hash+'.bin';
+ for(let i=0;i<3;++i){
+  const control=new AbortController(), watch=setTimeout(()=>control.abort(),75000);
+  try {
+   const r=tfLocal.has(hash)?new Response(tfLocal.get(hash)):await fetch(url,{cache:i?'reload':'default',signal:control.signal});
+   if(!r.ok) throw Error(String(r.status));
+   const bytes=await r.arrayBuffer();
+   if(bytes.byteLength!==size)throw Error('length');
+   if(globalThis.crypto?.subtle){
+    const check=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    if(Array.from(check,v=>v.toString(16).padStart(2,'0')).join('')!==hash)throw Error('SHA-256');
+   }
+   tfDone+=size;
+   $('load').textContent=tfText('载入走跑与布料','Loading motion and cloth','動作と布地を読み込み中')+
+    '  '+Math.floor(tfDone*100/tfTotal)+'%   ·   '+(tfDone/1e6).toFixed(1)+' / '+(tfTotal/1e6).toFixed(1)+' MB';
+   return bytes;
+  } catch(e) {
+   if(i>=2)throw Error(tfText('资源加载失败，请检查网络并刷新','Asset unavailable. Check the connection and refresh.','読み込みに失敗しました。接続を確認して再読み込みしてください。')+' '+hash.slice(0,10)+' '+e.message);
+   await new Promise(done=>setTimeout(done,300*(i+1)));
+  } finally { clearTimeout(watch) }
+ }
+}
+async function tfLoad(id,mime){
+ const parts=tfParts[id], blocks=[];
+ let cursor=0;
+ const next=async()=>{while(cursor<parts.length){const i=cursor++;blocks[i]=await tfRequest(parts[i])}};
+ await Promise.all(Array.from({length:Math.min(4,parts.length)},next));
+ return new Blob(blocks,{type:mime});
+}
+async function unpack(id){
+ const buf=await tfLoad(id,'application/octet-stream');
+ return new Response(buf.stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
+}
+async function main(){
+ if(location.protocol==='file:')await tfPickDirectory();
+ const img=new Image();
+ img.src=URL.createObjectURL(await tfLoad('texture','image/png'));
+ const raw={track:TRACK};
+ await Promise.all(['wasm','mesh','profile'].map(async key=>raw[key]=await unpack(key)));
+ const o=await StepGame.build(raw,ClothRuntime,unpack);await img.decode();URL.revokeObjectURL(img.src);$('load').textContent=["载入碰撞体与面料…","Loading colliders and fabric…","衝突体と生地を読み込み中…"][typeof TF_LANG==="undefined"?0:TF_LANG];
+ let skin=await unpack('actor');o.checkSkin=skinAudit(o,ACTOR,skin);const renderer=scene($('model'),img,ACTOR,skin);skin=null;renderer.set(o.a);
+ const s={yaw:.48,tilt:.125,z:.83,span:2.08,hidden:new Set(),grid:true,arrows:true,mark:true};
+ const buttons=new Set();let paused=false,locked=false,dirty=true,forceStep=false,braked=false,brakeTicks=0;
+ let renderMs=0,last=0,acc=0,frames=0,ticks=0,skip=0,series=[],wall=0;
+ for(const [i,v] of o.streams.entries()){
+   const b=document.createElement('button');b.style.setProperty('--wind',v.color);b.title=["选择第 ","Wind ","風源 "][typeof TF_LANG==="undefined"?0:TF_LANG]+(i+1)+[" 股风，单位米每秒"," · m/s"," ・m/秒"][typeof TF_LANG==="undefined"?0:TF_LANG];
+   b.onclick=()=>{o.slot=i;updateWind(o.wind,o.bearing)};$('slots').append(b);
+ }
+ function updateWind(speed,angle){
+   o.wind=bound(+speed,0,12);o.bearing=((angle%TAU)+TAU)%TAU;
+   $('zone').selectedIndex=o.streams[o.slot].zone;
+   all('#slots button').forEach((b,i)=>{const f=o.streams[i];b.textContent=(i+1)+' · '+f.speed.toFixed(1);b.classList.toggle('on',i===o.slot);b.classList.toggle('active',f.speed>0)});
+   $('wind').style.accentColor=o.streams[o.slot].color;
+   $('needle').setAttribute('fill',o.streams[o.slot].color);
+   $('needle').querySelectorAll('[stroke]').forEach(n=>n.setAttribute('stroke',o.streams[o.slot].color));
+   $('windVal').textContent=o.wind.toFixed(1);$('wind').value=o.wind;
+   const deg=Math.round(o.bearing/rad)%360;
+   $('angleLabel').textContent=["吹向","Toward ","風向 "][typeof TF_LANG==="undefined"?0:TF_LANG]+[["北","N","北"][typeof TF_LANG==="undefined"?0:TF_LANG],["东北","NE","北東"][typeof TF_LANG==="undefined"?0:TF_LANG],["东","E","東"][typeof TF_LANG==="undefined"?0:TF_LANG],["东南","SE","南東"][typeof TF_LANG==="undefined"?0:TF_LANG],["南","S","南"][typeof TF_LANG==="undefined"?0:TF_LANG],["西南","SW","南西"][typeof TF_LANG==="undefined"?0:TF_LANG],["西","W","西"][typeof TF_LANG==="undefined"?0:TF_LANG],["西北","NW","北西"][typeof TF_LANG==="undefined"?0:TF_LANG]][Math.round(deg/45)%8]+' · '+deg+'°';
+   $('dial').setAttribute('aria-valuenow',deg);
+   $('needle').setAttribute('transform','rotate('+deg+' 72 72)');
+   all('[data-speed]').forEach(b=>b.classList.toggle('on',+b.dataset.speed===o.wind));
+   dirty=true;
+ }
+ $('wind').oninput=e=>updateWind(e.target.value,o.bearing);
+ all('[data-speed]').forEach(b=>b.onclick=()=>updateWind(b.dataset.speed,o.bearing));
+ all('[data-air]').forEach(b=>b.onclick=()=>updateWind(o.wind,-o.yaw+Number(b.dataset.air)));
+ const dial=$('dial');
+ function aim(e){const b=dial.getBoundingClientRect();updateWind(o.wind,Math.atan2(e.clientX-b.left-b.width/2,b.top+b.height/2-e.clientY))}
+ dial.onpointerdown=e=>{dial.setPointerCapture(e.pointerId);aim(e)};
+ dial.onpointermove=e=>{if(dial.hasPointerCapture(e.pointerId))aim(e)};
+ dial.onkeydown=e=>{if(e.key.startsWith('Arrow')){e.preventDefault();updateWind(o.wind,o.bearing+(['ArrowRight','ArrowUp'].includes(e.key)?1:-1)*rad*5)}};
+ $('zone').onchange=e=>{o.streams[o.slot].zone=e.target.selectedIndex;dirty=true};
+ $('still').onclick=()=>{o.streams.forEach(f=>f.speed=0);updateWind(0,o.bearing)};
+ $('mix').onclick=()=>{o.streams.forEach((f,i)=>{f.speed=[5,4,3,2][i];f.bearing=([0,95,235,310][i]*rad-o.yaw+TAU*10)%TAU;f.zone=[0,1,2,4][i]});o.slot=0;updateWind(o.wind,o.bearing)};
+ updateWind(0,0);
+ $('hem').onclick=()=>{Object.assign(s,{yaw:o.yaw+1.26,tilt:.02,z:.915,span:.825});dirty=true};
+ $('whole').onclick=()=>{s.z=.83;s.span=2.08;dirty=true};
+ function input(k,v){
+   if(v)buttons.add(k);else buttons.delete(k);
+   if(k==='Space'&&v){braked=true;brakeTicks=16;locked=false;$('lockRun').classList.remove('on')}
+   all('[data-key]').forEach(b=>b.classList.toggle('on',buttons.has(b.dataset.key)));
+ }
+ function clear(){buttons.clear();braked=false;brakeTicks=0;all('[data-key]').forEach(b=>b.classList.remove('on'))}
+ for(let b of all('[data-key]')){
+    b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);input(b.dataset.key,true)};
+    b.onlostpointercapture=()=>input(b.dataset.key,false)
+ }
+ function toggle(p){
+    paused=p;acc=0;last=0;frames=ticks=0;wall=performance.now();dirty=true;
+    $('pause').textContent=paused?["▶　继续","▶　Resume","▶　再開"][typeof TF_LANG==="undefined"?0:TF_LANG]:["Ⅱ　暂停","Ⅱ　Pause","Ⅱ　停止"][typeof TF_LANG==="undefined"?0:TF_LANG];
+    $('next').disabled=!paused;
+    if(!p){$('inspect').hidden=true;o.touch=null}else{$('fps').textContent=["已暂停","Paused","一時停止"][typeof TF_LANG==="undefined"?0:TF_LANG]}
+ }
+ $('pause').onclick=()=>toggle(!paused);
+ $('next').onclick=()=>{forceStep=true};
+ function reset(){
+    clear();locked=false;$('lockRun').classList.remove('on');o.reset();renderer.vertices();series=[];skip=0;toggle(false);
+    Object.assign(s,{yaw:.48,tilt:.125,z:.83,span:2.08});
+ }
+ $('reset').onclick=reset;
+ $('air').onclick=()=>{o.useWind=!o.useWind;$('air').classList.toggle('on',o.useWind)};
+ $('inertia').onclick=()=>{o.useInertia=!o.useInertia;$('inertia').classList.toggle('on',o.useInertia)};
+ $('lockRun').onclick=()=>{locked=!locked;$('lockRun').classList.toggle('on',locked)};
+ $('layersBtn').onclick=()=>{$('layers').hidden=!$('layers').hidden};
+ for(const [label,g] of [[["外套","Coat","上着"][typeof TF_LANG==="undefined"?0:TF_LANG],1],[["长裙","Skirt","スカート"][typeof TF_LANG==="undefined"?0:TF_LANG],0],[["腰带","Sash","帯"][typeof TF_LANG==="undefined"?0:TF_LANG],2],[["中衣","Inner","肌着"][typeof TF_LANG==="undefined"?0:TF_LANG],3],[["无头体模","Form","トルソー"][typeof TF_LANG==="undefined"?0:TF_LANG],4],[["鞋子","Shoes","靴"][typeof TF_LANG==="undefined"?0:TF_LANG],5],[["地面","Floor","床"][typeof TF_LANG==="undefined"?0:TF_LANG],-1],[["风向箭头","Airflow","風向"][typeof TF_LANG==="undefined"?0:TF_LANG],-2]]){
+   let el=document.createElement('label'),ch=document.createElement('input');ch.type='checkbox';ch.checked=!s.hidden.has(g);ch.dataset.layer=g;el.append(ch,label);$('layers').append(el);
+   ch.onchange=()=>{if(g===-1)s.grid=ch.checked;else if(g===-2)s.arrows=ch.checked;else ch.checked?s.hidden.delete(g):s.hidden.add(g);syncForm();dirty=true};
+ }
+ const syncForm=()=>{$('showForm').classList.toggle('on',!s.hidden.has(4));$('showForm').setAttribute('aria-pressed',String(!s.hidden.has(4)))};
+ $('showForm').onclick=()=>{const value=s.hidden.has(4);for(const id of [4,5]){const c=document.querySelector('[data-layer="'+id+'"]');c.checked=value;c.onchange()}};
+ syncForm();
+ function check(){
+    toggle(true);
+    const {rows,time}=o.probe(),n=rows.filter(r=>r.n).length;
+    $('inspect').hidden=false;$('inspect').innerHTML='<button id="closeInspect">×</button><b>'+(n?n+[" 组检测到相交"," pairs overlap"," 組に重なり"][typeof TF_LANG==="undefined"?0:TF_LANG]:["13 组未检出相交","13 pairs clear","13組に重なりなし"][typeof TF_LANG==="undefined"?0:TF_LANG])+["</b><div class=\"note\">当前帧相交三角面对数 · ","</b><div class=\"note\">Intersecting triangle pairs · ","</b><div class=\"note\">交差する三角形の組数・ "][typeof TF_LANG==="undefined"?0:TF_LANG]+time.toFixed(0)+' ms</div>'+rows.map(r=>'<p>'+r.label+(r.n?'<strong>'+r.n+'</strong>':'<span>0</span>')+'</p>').join('')+["<small>红点标示相交面附近，含遮挡。分别检查穿衣代理和无头体模。未查自交、帧间和全部配饰。</small>","<small>Red marks show contacts, including hidden ones. Proxy and torso tested separately. Excludes self-contact, between-frame events and some accessories.</small>","<small>赤は隠れた箇所を含む交差位置です。代理体と胴体を別に検査。自己交差、フレーム間、一部装飾は対象外です。</small>"][typeof TF_LANG==="undefined"?0:TF_LANG];
+    $('closeInspect').onclick=()=>{$('inspect').hidden=true;o.touch=null;dirty=true};dirty=true;
+ }
+ $('check').onclick=check;
+ const hot=['KeyW','KeyA','KeyS','KeyD','KeyQ','KeyE','ShiftLeft','ShiftRight','Space','KeyR','KeyP','Period','KeyC'];
+ addEventListener('keydown',e=>{
+   if(e.altKey||e.ctrlKey||e.metaKey||!hot.includes(e.code))return;
+   e.preventDefault();if(e.repeat)return;
+   if(e.code==='KeyP')toggle(!paused);else if(e.code==='KeyR')reset();
+   else if(e.code==='KeyC')check();
+   else if(e.code==='Period'){toggle(true);forceStep=true}
+   else input(e.code,true);
+ });
+ addEventListener('keyup',e=>{input(e.code,false);});
+ addEventListener('blur',clear);
+ document.addEventListener('visibilitychange',()=>{last=0;acc=0;wall=performance.now();frames=ticks=0;clear()});
+ const field=$('field');let drag=null;
+ field.onpointerdown=e=>{if(e.target!==field)return;field.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY,s.yaw,s.tilt,s.z,e.shiftKey||e.button===2]};
+ field.oncontextmenu=e=>e.preventDefault();
+ field.onpointermove=e=>{
+   if(!drag)return;const [x,y,a,b,z,pan]=drag;
+   if(pan)s.z=bound(z+(e.clientY-y)*s.span/field.clientHeight,-.1,1.75);
+   else{s.yaw=a-(e.clientX-x)*.008;s.tilt=bound(b+(e.clientY-y)*.006,-.45,1.27)}
+   dirty=true;
+ };
+ field.onlostpointercapture=()=>drag=null;
+ function zoom(q){s.span=bound(s.span*q,.5,3.75);dirty=true}
+ field.onwheel=e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.001))};
+ $('plus').onclick=()=>zoom(.84);$('minus').onclick=()=>zoom(1.18);
+ $('full').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
+ for(const b of all('[data-view]'))b.onclick=()=>{s.yaw=o.yaw+Number(b.dataset.view);s.tilt=.08;dirty=true};
+ addEventListener('resize',()=>dirty=true);
+ function physics(){
+   const x=+buttons.has('KeyD')-buttons.has('KeyA'),y=+buttons.has('KeyW')-buttons.has('KeyS');
+   let dir=x||y?s.yaw+Math.atan2(x,-y):null;
+   if(dir===null&&locked)dir=o.yaw+((+buttons.has('KeyQ'))-(+buttons.has('KeyE')))*(6.4/13);
+   braked=buttons.has('Space')||brakeTicks>0;if(brakeTicks>0)brakeTicks--;
+   o.tick(dir,locked||buttons.has('ShiftLeft')||buttons.has('ShiftRight'),braked,buttons.has('KeyQ')-buttons.has('KeyE'));
+   ticks++;series.push([o.solveMs,o.rigMs,o.cpuMs,0]);if(series.length>120)series.shift();
+ }
+ const plot=$('graph').getContext('2d');
+ function stats(t){
+   const dt=t-wall;
+   if(dt>600&&!paused){
+     $('fps').textContent=Math.round(1000*frames/dt)+' FPS';
+     $('hz').textContent=["物理 ","Physics ","物理 "][typeof TF_LANG==="undefined"?0:TF_LANG]+Math.round(ticks*1000/dt)+' Hz'+(skip?[" · 累计丢步 "," · dropped "," ・欠落 "][typeof TF_LANG==="undefined"?0:TF_LANG]+skip:'');
+     frames=ticks=0;wall=t;
+     let n=Math.max(1,series.length),avg=k=>series.reduce((q,v)=>q+v[k],0)/n;
+     $('cloth').textContent=avg(0).toFixed(2)+' ms';$('total').textContent=avg(2).toFixed(2)+' ms';
+     $('detail').textContent=["动作及接触 ","Motion ","動作と接触 "][typeof TF_LANG==="undefined"?0:TF_LANG]+avg(1).toFixed(2)+["　网格 "," Mesh "," メッシュ "][typeof TF_LANG==="undefined"?0:TF_LANG]+avg(3).toFixed(2)+'　P95 '+(series.map(v=>v[2]).sort((a,b)=>a-b)[Math.floor(.95*n)]||0).toFixed(2);
+     plot.clearRect(0,0,600,76);plot.lineWidth=2;
+     for(let i=0;i<4;i++){plot.fillStyle='#eee9e1';plot.fillRect(0,12+20*i,600,2)}
+     for(let k of [2,0]){plot.beginPath();plot.strokeStyle=k?'#b76543':'#33867d';series.forEach((v,i)=>plot.lineTo((120-series.length+i)*5,72-Math.min(70,v[k]*4.15)));plot.stroke()}
+
+   }
+   $('mode').textContent=o.awake?["实时追加受力","Live forces","追加の外力"][typeof TF_LANG==="undefined"?0:TF_LANG]:o.fast===1?o.pressure===1?["A 版原始跑姿","Reference run","基準の走り"][typeof TF_LANG==="undefined"?0:TF_LANG]:["A 版无迎风","No headwind","向かい風なし"][typeof TF_LANG==="undefined"?0:TF_LANG]:["无额外受力","No extra load","追加負荷なし"][typeof TF_LANG==="undefined"?0:TF_LANG];$('render').textContent=["绘制提交 CPU 约 ","Draw CPU ≈ ","描画 CPU 約 "][typeof TF_LANG==="undefined"?0:TF_LANG]+renderMs.toFixed(2)+[" ms / 帧 · GPU 未计"," ms/frame · GPU excluded"," ms / フレーム・GPU 除外"][typeof TF_LANG==="undefined"?0:TF_LANG];$('speed').textContent=o.v.toFixed(2)+' m/s';$('action').textContent=paused?["暂停","Pause","停止"][typeof TF_LANG==="undefined"?0:TF_LANG]:braked?["急停","Brake","急停止"][typeof TF_LANG==="undefined"?0:TF_LANG]:o.v>.02?(o.fast>.5?["跑步","Run","走る"][typeof TF_LANG==="undefined"?0:TF_LANG]:["行走","Walk","歩く"][typeof TF_LANG==="undefined"?0:TF_LANG]):Math.abs(o.turn)>.1?["转身","Turn","旋回"][typeof TF_LANG==="undefined"?0:TF_LANG]:["站立","Idle","待機"][typeof TF_LANG==="undefined"?0:TF_LANG];
+   $('relative').textContent=o.relative.toFixed(2)+' m/s';
+ }
+ function draw(t){
+   if(!last){last=t;wall=t;frames=ticks=0}
+   let dt=Math.max(0,t-last);last=t;let steps=0;
+   if(!paused)acc+=dt*.06;
+   if(acc>4){const lost=Math.floor(acc)-3;skip+=lost;acc-=lost}
+   if(forceStep){physics();steps++;forceStep=false;o.touch=null;$('inspect').hidden=true}
+   else while(!paused&&acc>=1){physics();steps++;acc--}
+   let renderT=0;
+   if(steps){
+     o.publish();
+     for(let k=0;k<steps;k++){let v=series[series.length-1-k];v[3]=o.meshMs/steps;v[2]+=v[3]}
+     renderT=performance.now();renderer.vertices();dirty=true;
+   }
+   if(dirty){if(!renderT)renderT=performance.now();renderer.paint(s,o);renderMs=renderMs*.92+.08*(performance.now()-renderT);frames++;stats(t);dirty=false}
+   requestAnimationFrame(draw);
+ }
+ // Compile the shaders and upload the first mesh before starting the simulation clock.
+ renderer.paint(s,o);
+ await new Promise(resolve=>setTimeout(resolve,180));
+ toggle(false);$('curtain').hidden=true;
+ window.room={o,s,toggle,physics,render:()=>{o.publish();renderer.vertices();dirty=true},get paused(){return paused}};document.body.dataset.ready='yes';requestAnimationFrame(draw)
+}
+main().catch(e=>{console.error(e);$('load').textContent=e.message+["　请使用新版 Chrome / Edge。"," Use a recent Chrome or Edge."," 最新版の Chrome または Edge をお使いください。"][typeof TF_LANG==="undefined"?0:TF_LANG]})
+</script></body></html>

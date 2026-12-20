@@ -42,5 +42,10 @@
     "r4": "7ec983b5b278d8ac0d22a98cf70b943cd9a6c875f45b94846be775b32a2bd8cb",
     "r8": "8b47fb2352a282369f5ada5e198dd5e3829e6115a406c6479daa20194a6b5b1b"
   },
-  "note": "SHA-256 of unpacked inputs. Sample data stays outside this code release."
+  "note": "SHA-256 of unpacked solver inputs. Bundled example assets have separate terms in sample/SAMPLE.md.",
+  "sample": {
+    "manifest.json": "aa89266ad55f5477412513eab69e64e4d66fa6a0484c76580b331e982189fa18",
+    "run.html": "403f47c4d3a85190c1351fa5855739ef26711589826bea6dc48d27848c3dae74",
+    "SAMPLE.md": "21307c2194d73ee24deac658f24947cddef3b7c43275daab3c25770aa71ffaf7"
+  }
 }

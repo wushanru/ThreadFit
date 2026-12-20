@@ -10,7 +10,21 @@
 
 Shift と WASD で走り、スペースキーで急停止します。「複数の風」を選び、レイヤーでスカート、上着、帯の動きを見比べます。「体」で頭部のないトルソーと靴が表示されます。
 
-main ブランチには、デモの制御、布の計算、メッシュ対応付け、接触判定の MIT コードが含まれます。走行例は基準形状に実時間の外力応答を加えます。衣装、テクスチャ、トルソーと動作データは[別条件](https://ycwdjb599-hub.github.io/ThreadFit/SAMPLE.md)で、main には含まれません。
+## ボディと衣装をダウンロードして試す
+
+**[学習用一式 · ZIP 約 174 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip)** にはコード、裁断デモ、頭部のないボディ、靴、テクスチャ、衣装、動作の参照データ、衝突データが入っています。**Code → Download ZIP** と同じ内容です。展開後はオフラインで使えます。
+
+1. デスクトップの Chrome または Edge で `examples/ac03/sample/run.html` を開き、隣の `data` フォルダーだけを選択します。データは端末内に残ります。学習版は最初からボディと靴を表示します。
+2. [レイヤーの実験と Blender への書き出し](examples/ac03/README.ja.md)を参照してください。コードは MIT です。[サンプル素材](examples/ac03/sample/SAMPLE.md)はローカルでの学習用です。商用作品には自分の素材を使ってください。
+3. 新しい Codex に次の文章をそのまま貼り付けます。コマンドは展開後の `AGENTS.md` があるフォルダーで実行します。
+
+```text
+新しい空のフォルダーに ThreadFit の学習用一式をダウンロードして展開してください。
+https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip
+手元に完全な一式があればそれを使います。AGENTS.md、examples/ac03/README.ja.md、examples/ac03/sample/SAMPLE.md を先に読みます。
+同梱の頭部のないボディと衣装だけを使い、Node.js 24 を確認し、ルートで node examples/ac03/replay.cjs と node examples/ac03/study.cjs を実行します。データ検証、1500 ステップの結果、無風と横風での 3 層の変位を報告してください。失敗時は実際のエラーを残してください。
+node examples/ac03/serve.cjs を起動し、ローカル URL を教えてください。ボディとの対応、姿勢に追従する層、物理計算する層、別の衣装で作り直す部分を説明してください。実測と未確認の点を分け、素材をアップロードしたり既存のプロジェクトを上書きしたりしないでください。
+```
 
 ## 裁断デモ
 

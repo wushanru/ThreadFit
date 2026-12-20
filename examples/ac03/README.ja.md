@@ -4,6 +4,37 @@
 
 [StepGame.tick](driver.cjs) · [ac_pose](src/Unified.cpp) · [BlendContact](src/BlendContact.inl) · [Inertia](src/Inertia.inl) · [Wind](src/Wind.inl) · [Audit](src/Audit.inl)
 
+## まず再現してから構造を見る
+
+[学習用一式をダウンロード](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip)して展開し、ルートで作業します。データとビルド済み WASM は同梱されています。Chrome または Edge で `examples/ac03/sample/run.html` を開き、隣の `data` を選択します。下記のローカルサーバーが表示する URL でも開けます。ボディと靴は学習版では最初から表示され、オンライン版では非表示です。
+
+```sh
+node examples/ac03/replay.cjs
+node examples/ac03/study.cjs
+node examples/ac03/study.cjs --obj ac03-side.obj
+node examples/ac03/serve.cjs
+```
+
+Node.js 24 の標準モジュールだけを使います。3 番目の書き出しは任意で、未使用のファイル名を指定します。最後のサーバーは Ctrl+C で停止します。
+
+- [replay.cjs](replay.cjs) は 18 種のリソースを構成する 41 ファイルと、展開した 16 種の入力を検証します。静止、歩行、走行、旋回、急停止、複数の風を含む 1,500 ステップで、15 ステップごとに位置と法線を照合します。成功時は `PASS 1500 ticks` と表示されます。不一致のときはファイル名を記録し、新しい場所に展開し直します。[expected.json](expected.json) の値は変更しません。
+- [study.cjs](study.cjs) はボディを固定し、無風の初期姿勢から +X に 5 m/s の横風を 120 ステップ与えます。ボディの静止を確認し、3 層の表示頂点の平均変位と最大変位を mm で示します。最終姿勢で 9 組の交差を検査します。ブラウザーで一時停止して調べるとボディとの 4 組も確認できます。判定はその瞬間だけです。
+- Blender で `ac03-side.obj` をオブジェクトごとに分割して読み込みます。ボディ、スカート、上着、ひも、腰部分、肌着、靴、上着の縁を切り替えられます。横風を受けた 1 フレームの形状のみで、単位はメートル、Y が上です。色と動きはウェブ版で確認します。実行用データに頭部、元の Unity プロジェクト、編集用リグ、Blender プロジェクトは含まれません。出力も[素材の利用条件](sample/SAMPLE.md)に従います。
+
+### ボディから裾まで
+
+| 入力 | 役割 |
+|---|---|
+| actor + t5 | ボディと裏地の 111,486 頂点を 26,205 個の代理点で駆動 |
+| t0 / t1 / t2 | スカート、上着、ひもの基準面。制御点は 756、1,026、150 |
+| t3 / t4 / t6 / t8 | 腰、肌着、靴、上着の付属面は姿勢に追従。r3、r4、r8 は復元用の基準 |
+| t7 / t9 | 空きスロットと弱い向かい風で走る上着の基準 |
+| profile / mesh / texture / wasm | 物理パネル、表示用の対応、テクスチャ、計算モジュールの組み合わせ |
+
+[ローダー](sample.cjs)は[一覧](sample/manifest.json)に沿ってデータを結合します。study.cjs の `form()` は代理メッシュの 3 頂点と重みから体の各頂点を復元します。`StepGame.tick → ac_pose → step → publish` の順に追ってください。ac_pose は動作の切り替え時にスカートと体・靴の接触を補正し、追加計算時に現在の支持点を渡します。体を隠しても衝突判定は続きます。
+
+**練習** 作業用コピーで study.cjs の `o.wind = 5` だけを `2`、次に `8` に変更し、同じ姿勢・方向・時間で各層の変位と輪郭を比較します。新しい衣装は下の二層マントから始め、型紙、固定点、制御点と表示頂点の対応、衝突形状、動作を作り直します。AC03 の参照軌道はこの衣装専用です。
+
 [走行と風を開く](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=ja)。スカートだけを表示し、上着と帯を追加します。無風で走ってスペースキーで急停止し、次に同じ姿勢で正面、横、複数の風を比較します。「体」でトルソーと靴を確認できます。表示を消しても衝突は有効です。
 
 | 部位 | AC03 の処理 | 別の衣装への応用 |
@@ -41,7 +72,5 @@ scenes.py の cape と courier_pose を読みます。Panel.control はローカ
 
 new-courier/courier/metrics.json で固定点のずれ、伸び、層の間隔と接触を確認します。初期交差は型紙とウェイト、計算後の交差は接触範囲と順序、表示だけの交差はメッシュ対応と厚みを調べます。一時停止中の検査は現在の 13 組のみです。動作全体や別衣装の交差は別途確認します。
 
-## 参照結果を検証する
 
-ここには実際のドライバー、専用 C++ ソース、検証値が含まれます。main には衣装と身体データを含めません。利用許可のあるローカルデータがあれば、ルートから Node.js 24 で `node examples/ac03/replay.cjs <オフライン版run.htmlまたは静的サイトのフォルダー>` を実行します。入力 16 個を確認し、1,500 ステップの位置と法線を 15 ステップごとに検証します。上記のマント例は単独で実行できます。
 [Panel](../../ThreadFit/threadfit.py) · [Outfit.step](../../ThreadFit/threadfit_wardrobe/live.py) · [courier](../../ThreadFit/scenes.py) · [materials](../../ThreadFit/threadfit_materials/materials.json) · [fitting](../../ThreadFit/docs/PORT.md) · [layers](../../ThreadFit/docs/LAYERS.md) · [ordered contact](../../ThreadFit/docs/ORDERED.md) · [performance](../../ThreadFit/docs/PERFORMANCE.md)

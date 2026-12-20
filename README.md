@@ -10,7 +10,21 @@
 
 走跑时先按住 Shift 和 WASD，再按空格急停。打开「多股风」，轮流隐藏长裙、红外套和腰带，比较它们的响应。点「体」显示无头体模和鞋。
 
-主分支提供 MIT 源码，包括实例驱动、服装解算、裁片映射和接触检查。走跑示例结合参考动作表面与实时追加解算。网页服装、贴图、无头体模和动作数据受[单独条款](https://ycwdjb599-hub.github.io/ThreadFit/SAMPLE.md)约束，未打入主分支。
+## 下载人物和衣服，自己做实验
+
+**[完整学习包 ZIP · 约 174 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip)**　含源码、裁布实验、去头体模、鞋、贴图、服装、动作参考与碰撞数据。与 GitHub 的 **Code → Download ZIP** 同一份。解压一次后，走跑实验可以断网使用。
+
+1. 双击 `examples/ac03/sample/run.html`，用桌面 Chrome 或 Edge 选择它旁边的 `data` 文件夹。只选这个文件夹，数据留在本机。学习版默认显示体模和鞋。
+2. 想看网格或自己接入，请读[分层实验和 Blender 导出](examples/ac03/README.md)。代码使用 MIT。人物和服装等[示例素材](examples/ac03/sample/SAMPLE.md)供本地学习，商业项目请换成自己的素材。
+3. 交给新 Codex 时，直接复制下方整段。命令从解压后含 `AGENTS.md` 的目录运行。
+
+```text
+在新的空目录下载并解压 ThreadFit 完整学习包
+https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip
+如当前目录已有完整包，直接使用。先读根目录 AGENTS.md、examples/ac03/README.md 和 examples/ac03/sample/SAMPLE.md。
+仅使用包内去头体模和服装。检查 Node.js 24，在仓库根目录运行 node examples/ac03/replay.cjs 和 node examples/ac03/study.cjs。报告数据校验、1500 步复测、静风与侧风的三层位移。失败时保留真实报错。
+用 node examples/ac03/serve.cjs 启动本机示例，给我可打开的本地链接。说明体模如何驱动衣服、哪些层跟随姿态、哪些层参与实时解算、换自己的衣服要重做什么。区分实际测试和未验证项。不要上传示例或覆盖原工程。
+```
 
 ## 裁布实验
 

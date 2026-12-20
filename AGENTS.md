@@ -1,5 +1,15 @@
 # ThreadFit · Codex
 
+## AC03 study kit · 人物服装实验 · 衣装の学習
+
+For the bundled outfit, read examples/ac03/sample/SAMPLE.md and examples/ac03/README.md (or .en.md, .ja.md) first. Use the current complete checkout. If the sample is missing, extract the [full ZIP](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) in a fresh folder. The MIT code and separately licensed example assets are in the same download. Keep the example assets, exported snapshots and renders local. Supply your own assets for redistribution.
+
+From the repository root, use Node.js 24 with no npm install or native compilation. Inspect the scripts first. Run `node examples/ac03/replay.cjs` with no argument. Require the 41-block check and PASS 1500 ticks. Then run `node examples/ac03/study.cjs`. Report the fixed form check, wind response per layer, and actual intersections including any failures. For geometry add `--obj new-file.obj`. Never overwrite the user's work. For interactive use, `node examples/ac03/serve.cjs` prints its loopback URL. Keep it running if the user is trying it. Open that URL, verify the form, controls, run and brake when browser access is available. If Node is missing, the desktop Chrome/Edge file picker in examples/ac03/sample/run.html works without Node. Do not claim checks you could not run.
+
+Trace sample.cjs → driver.cjs → src/Unified.cpp → sample/run.html. Separate reference motion, current body/foot contacts and live wind/inertia. Treat the additional solve and total CPU as different costs. Passing the example does not verify a different character. Do not transfer sample geometry or motion into a client's project.
+
+## Native integration and cutting
+
 Read README.md, README.en.md or README.ja.md, then ThreadFit/AGENTS.md for native and integration tests. Keep output in a fresh directory. Read the package's LICENSE and THIRD-PARTY.txt before distribution.
 
 For character clothing start with examples/ac03/README.md (Chinese), README.en.md or README.ja.md in that directory. Inspect driver.cjs, src/Unified.cpp and ThreadFit/scenes.py. Use the generic runtime for a new garment, supply your own fit and data. Do not copy the example dimensions, tracks or mesh counts.

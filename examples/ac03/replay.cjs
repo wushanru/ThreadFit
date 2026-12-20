@@ -1,4 +1,4 @@
-// Optional test using authorized local demo data. No downloads, no eval.
+// With no arguments replay the bundled study sample. No downloads, no eval.
 'use strict'
 const fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),assert=require('node:assert/strict')
 const {gunzipSync}=require('node:zlib')
@@ -57,8 +57,7 @@ function route(o,k,scale=1){
 
 
 async function main(){
- if(!process.argv[2])throw Error('Pass the path to an authorized local run.html or static site directory. See README.')
- const get=source(process.argv[2])
+ const get=process.argv[2] ? source(process.argv[2]) : require('./sample.cjs').openSample().load
  const o=await StepGame.build({wasm:get('wasm'),profile:get('profile'),track:TRACK,mesh:get('mesh')},ClothRuntime,get)
  const hash=crypto.createHash('sha256')
  const cases={}

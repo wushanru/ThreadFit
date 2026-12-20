@@ -10,7 +10,21 @@ Cut a sheet in your browser or make a layered outfit run, turn and brake. Inspec
 
 Hold Shift with WASD, then brake with Space. Select Mix and toggle the skirt, coat and sash in Layers. Form shows the headless body and shoes.
 
-The main branch includes MIT code for both demo drivers, the cloth solver, mapping and contact checks. The motion demo blends reference surfaces and adds live forces. Garments, textures, the headless form and motion data have [separate terms](https://ycwdjb599-hub.github.io/ThreadFit/SAMPLE.md) and are excluded from main.
+## Study the outfit on its form
+
+**[Complete study kit · ZIP, about 174 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip)** includes the code, cutting lab, headless form, shoes, textures, clothes, motion references and collision data. This is the same download as **Code → Download ZIP**. The extracted demo works offline.
+
+1. In desktop Chrome or Edge open `examples/ac03/sample/run.html` and select only the adjacent `data` folder. Files stay local. The form and shoes start visible in this edition.
+2. See the [layer experiment and Blender export](examples/ac03/README.en.md). Code is MIT. The [example assets](examples/ac03/sample/SAMPLE.md) are for local study. Use your own assets for commercial projects.
+3. Paste this whole block into a fresh Codex session. Run commands from the extracted directory containing `AGENTS.md`.
+
+```text
+Download and extract the complete ThreadFit study kit in a fresh folder
+https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip
+Reuse an existing complete checkout if available. Read AGENTS.md, examples/ac03/README.en.md and examples/ac03/sample/SAMPLE.md.
+Use only the included headless form and outfit. Check Node.js 24. At the repo root run node examples/ac03/replay.cjs and node examples/ac03/study.cjs. Report data checks, the 1500-tick result and the three layer displacements in still air versus crosswind. Preserve any error.
+Start node examples/ac03/serve.cjs and give me the loopback URL. Explain the form mapping, pose-driven and simulated layers, and what a different outfit needs. Separate tested results from unverified claims. Keep assets local and preserve my project.
+```
 
 ## Cutting lab
 
