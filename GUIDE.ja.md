@@ -2,7 +2,7 @@
 
 [ThreadFit](README.ja.md) · [简体中文](GUIDE.md) · [English](GUIDE.en.md)
 
-**[布を切る・引く](https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=ja)**　·　**[走行と風](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=ja)**　·　[実験室を開く](https://ycwdjb599-hub.github.io/ThreadFit/?lang=ja)
+**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　·　[実験室を開く](https://threadfit-emi.pages.dev/?lang=ja)
 
 ブラウザーで布を切るか、重ね着した衣装を走らせ、旋回や急停止を試せます。接触、相対風、慣性の違いを観察できます。インストール不要。走行デモの初回読み込みは約 173 MB です。デスクトップ環境を推奨します。
 

@@ -1,10 +1,10 @@
 # ThreadFit · 实时布料模拟
 
-**[在线裁布](https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=zh)**　·　**[在线走跑与风场](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=zh)**　　 [English](README.en.md) · [日本語](README.ja.md)
+**[在线裁布](https://threadfit-emi.pages.dev/cut?lang=zh)**　·　**[在线走跑与风场](https://threadfit-emi.pages.dev/run?lang=zh)**　　 [English](README.en.md) · [日本語](README.ja.md)
 
 <p align="center">
-  <a href="https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=zh"><img src="examples/cut-preview.gif" alt="斜切布面，慢放网格分离与布片下落" width="49%"></a>
-  <a href="https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=zh"><img src="examples/ac03/sample/motion-preview.gif" alt="穿着红外套和长裙的体模跑步、急停和转身" width="49%"></a>
+  <a href="https://threadfit-emi.pages.dev/cut?lang=zh"><img src="examples/cut-preview.gif" alt="斜切布面，慢放网格分离与布片下落" width="49%"></a>
+  <a href="https://threadfit-emi.pages.dev/run?lang=zh"><img src="examples/ac03/sample/motion-preview.gif" alt="穿着红外套和长裙的体模跑步、急停和转身" width="49%"></a>
 </p>
 
 **想接入自己的项目？直接把下面这段话发给 Codex。**

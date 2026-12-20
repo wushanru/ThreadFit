@@ -2,7 +2,7 @@
 
 [ThreadFit](README.en.md) · [简体中文](GUIDE.md) · [日本語](GUIDE.ja.md)
 
-**[Cut & pull](https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=en)**　·　**[Run with wind](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=en)**　·　[Open Cloth Lab](https://ycwdjb599-hub.github.io/ThreadFit/?lang=en)
+**[Cut & pull](https://threadfit-emi.pages.dev/cut?lang=en)**　·　**[Run with wind](https://threadfit-emi.pages.dev/run?lang=en)**　·　[Open Cloth Lab](https://threadfit-emi.pages.dev/?lang=en)
 
 Cut a sheet in your browser or make a layered outfit run, turn and brake. Inspect how contact, relative airflow and inertia move the cloth. No installation. The motion demo loads about 173 MB on its first visit. Desktop recommended.
 

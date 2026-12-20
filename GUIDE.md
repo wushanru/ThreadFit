@@ -2,7 +2,7 @@
 
 [ThreadFit](README.md) · [English](GUIDE.en.md) · [日本語](GUIDE.ja.md)
 
-**[在线裁布](https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=zh)**　·　**[在线走跑与风场](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=zh)**　·　[实验室首页](https://ycwdjb599-hub.github.io/ThreadFit/?lang=zh)
+**[在线裁布](https://threadfit-emi.pages.dev/cut?lang=zh)**　·　**[在线走跑与风场](https://threadfit-emi.pages.dev/run?lang=zh)**　·　[实验室首页](https://threadfit-emi.pages.dev/?lang=zh)
 
 在浏览器里用刀划开一块布，或让一套分层服装跑动、转身、急停。两个示例展示布料如何响应接触、相对风和惯性。无需安装。走跑示例首次加载约 173 MB，建议使用桌面浏览器。
 

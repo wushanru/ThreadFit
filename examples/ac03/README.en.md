@@ -35,7 +35,7 @@ The [loader](sample.cjs) assembles the [manifest](sample/manifest.json) blocks. 
 
 **Exercise** In a working copy change only `o.wind = 5` in study.cjs to `2`, then `8`. Compare displacements and outlines at the same pose, direction and duration. For a new garment start with the two-layer cape below and rebuild the pattern, anchors, control-to-display mapping, collision proxies and motion. The AC03 tracks are specific to this outfit.
 
-[Open motion and wind](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=en). Show the skirt first. Add the coat and sash. Run in calm air, brake with Space, then compare front, side and mixed winds at a fixed pose. Toggle Form to inspect the body and shoes. Visibility does not disable contact.
+[Open motion and wind](https://threadfit-emi.pages.dev/run?lang=en). Show the skirt first. Add the coat and sash. Run in calm air, brake with Space, then compare front, side and mixed winds at a fixed pose. Toggle Form to inspect the body and shoes. Visibility does not disable contact.
 
 | Region | AC03 | Authoring a new outfit |
 |---|---|---|

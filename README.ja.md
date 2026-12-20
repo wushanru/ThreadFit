@@ -1,10 +1,10 @@
 # ThreadFit · リアルタイム布シミュレーション
 
-**[布を切る・引く](https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=ja)**　·　**[走行と風](https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=ja)**　　 [简体中文](README.md) · [English](README.en.md)
+**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　　 [简体中文](README.md) · [English](README.en.md)
 
 <p align="center">
-  <a href="https://ycwdjb599-hub.github.io/ThreadFit/cut.html?lang=ja"><img src="examples/cut-preview.gif" alt="布の裁断、メッシュの分離と落下" width="49%"></a>
-  <a href="https://ycwdjb599-hub.github.io/ThreadFit/run.html?lang=ja"><img src="examples/ac03/sample/motion-preview.gif" alt="上着とスカートを着たボディの走行、急停止、旋回" width="49%"></a>
+  <a href="https://threadfit-emi.pages.dev/cut?lang=ja"><img src="examples/cut-preview.gif" alt="布の裁断、メッシュの分離と落下" width="49%"></a>
+  <a href="https://threadfit-emi.pages.dev/run?lang=ja"><img src="examples/ac03/sample/motion-preview.gif" alt="上着とスカートを着たボディの走行、急停止、旋回" width="49%"></a>
 </p>
 
 **自分のプロジェクトに導入するには、次の文章を Codex に貼り付けてください。**
