@@ -1,5 +1,13 @@
 # ThreadFit · Codex
 
+## Integrating into an existing project
+
+Read the host project's instructions first. Keep this checkout separate and use the bundled AC03 outfit for local study. See GUIDE.md, GUIDE.en.md or GUIDE.ja.md for demo controls and build steps. Run the reference checks below before adapting the user's model. If no target model is available, start the fitting room and give the user the local URL. Report what ran and stop at the demo.
+
+When the user provides a model and motion, identify the host runtime and garment layers. Use ThreadFit/AGENTS.md and ThreadFit/docs/PORT.md for the generic API. Keep the user's meshes, textures, animations and originals intact. Fit anchors, free regions, style-specific folds, control-to-display mapping and moving colliders to that model. Supply support surfaces from inner layers to outer layers in the same tick. Never copy AC03 motion, private assets or hard-coded dimensions into the host.
+
+Test the actual displayed clothing at rest, in motion, in wind, during stops and turns. Report clipping by layer, worst frames and missing cases. Measure active solve time and total CPU time separately in ms per frame, with the hardware, timestep and sample size. Distinguish a working reference demo from a verified host integration.
+
 ## AC03 study kit · 人物服装实验 · 衣装の学習
 
 For the bundled outfit, read examples/ac03/sample/SAMPLE.md and examples/ac03/README.md (or .en.md, .ja.md) first. Use the current complete checkout. If the sample is missing, extract the [full ZIP](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) in a fresh folder. The MIT code and separately licensed example assets are in the same download. Keep the example assets, exported snapshots and renders local. Supply your own assets for redistribution.
