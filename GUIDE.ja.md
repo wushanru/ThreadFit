@@ -38,7 +38,8 @@ node examples/ac03/serve.cjs を起動し、ローカル URL を教えてくだ�
 
 ## 再利用
 
-- [ThreadFit 0.4.0-rc.5](ThreadFit/README.md) には C++17 のランタイム、素材、対応付け、層間の接触、Unity 連携、テストがあります。ThreadFit/cut は独立した WebAssembly モジュールです。布の模様は art.js がローカルで描画します。
+- [ThreadFit 0.4.0-rc.6](ThreadFit/README.md) には C++17 のランタイム、素材、対応付け、層間の接触、Unity 連携、テストがあります。ThreadFit/cut は独立した WebAssembly モジュールです。布の模様は art.js がローカルで描画します。
+- [部分スリープ](ThreadFit/docs/LOCAL_SLEEP.ja.md) 任意で有効にできます。ネイティブ CPU 版では、静止したパーツごとに処理を休止できます。Unity の GPU 版では、同じステップ内で影響を受けていない箇所の布の長さの再検査を省けます。ウェブデモの動作は従来のままです。
 - 別の Codex には [AGENTS.md](AGENTS.md) を渡してください。衣装ごとに型紙、固定範囲、可動距離、素材、衝突体、動作が必要です。体に密着する層は体に追従させ、袖口や裾にはゆとりを持たせます。重ね着では同じ物理ステップ内で内側の面を外側に渡します。
 - このディレクトリで、新しい出力先を指定して実行してください。Python 3.12 で同梱 WASM を使って再構築できます。テストには Node.js 24、再コンパイルには Zig 0.13.0 を使います。Windows ネイティブ版には MSVC、SDK、NumPy も必要です。詳しくは ThreadFit を参照してください。デモを開くだけなら開発環境は不要です。
 

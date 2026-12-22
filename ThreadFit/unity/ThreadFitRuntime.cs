@@ -145,6 +145,19 @@ public sealed class ThreadFitRuntime : IDisposable {
             }
         } catch {Dispose();throw;}
     }
+    [DllImport(Dll, CallingConvention=CC)] static extern int fit_local_sleep(IntPtr h,int ticks);
+    [DllImport(Dll, CallingConvention=CC)] static extern int fit_sleeping(IntPtr h,int part);
+    /// Enable exact sleep on independent stable parts. Set 0 to disable.
+    /// Configure once. Keep submitting poses, contacts and wind every tick.
+    public void LocalSleep(int quietSteps=8) {Open();Check(fit_local_sleep(h,quietSteps));}
+    /// True when the last update reused this part's exact state.
+    public bool Sleeping(int part) {
+        Open();
+        if(part<0||part>=LayerCount)throw new ArgumentOutOfRangeException(nameof(part));
+        int state=fit_sleeping(h,part);
+        if(state<0)Check(state);
+        return state==1;
+    }
     public void Inertia(float linear,float angular){Open();Check(fit_inertia(h,linear,angular));}
     public void MotionAir(bool linear,bool angular){Open();Check(fit_motion_air(h,(linear?1:0)+(angular?2:0)));}
     public void Teleport(bool clearCloth=false){Open();published=false;if(clearCloth)fit_reset(h);else fit_discontinuity(h);}

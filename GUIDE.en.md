@@ -1,6 +1,6 @@
 # ThreadFit · Guide
 
-[ThreadFit](README.en.md) · [简体中文](GUIDE.md) · [日本語](GUIDE.ja.md)
+[ThreadFit](README.md) · [简体中文](GUIDE.md) · [日本語](GUIDE.ja.md)
 
 **[Cut & pull](https://threadfit-emi.pages.dev/cut?lang=en)**　·　**[Run with wind](https://threadfit-emi.pages.dev/run?lang=en)**　·　[Open Cloth Lab](https://threadfit-emi.pages.dev/?lang=en)
 
@@ -38,7 +38,8 @@ Open the extracted [cut.html](cut.html) offline in a browser with WebGL 2 and We
 
 ## Reuse
 
-- [ThreadFit 0.4.0-rc.5](ThreadFit/README.md) contains the C++17 runtime, materials, mappings, ordered contact, the Unity bridge and tests. ThreadFit/cut is a separate WebAssembly module. The print is drawn locally by art.js.
+- [ThreadFit 0.4.0-rc.6](ThreadFit/README.md) contains the C++17 runtime, materials, mappings, ordered contact, the Unity bridge and tests. ThreadFit/cut is a separate WebAssembly module. The print is drawn locally by art.js.
+- [Local sleep](ThreadFit/docs/LOCAL_SLEEP.en.md) Optional. Stable parts can rest independently in the native CPU solver. The Unity GPU pass can skip unaffected length checks within a tick. The web demos keep their own runtime.
 - Give a new Codex session [AGENTS.md](AGENTS.md). For a new outfit, supply the pattern, attachment zones, travel limits, materials, colliders and motion. Fit tight layers to the form and leave room for loose cuffs and hems. Pass inner support surfaces to outer garments within the same physics step.
 - Run the commands below from this directory using fresh output paths. Python 3.12 repacks the bundled WASM. Tests use Node.js 24. To recompile the modules, use Zig 0.13.0. Native Windows builds also need MSVC, the SDK and NumPy. See the ThreadFit subdirectory for the native setup. These tools are unnecessary for playing the demos.
 

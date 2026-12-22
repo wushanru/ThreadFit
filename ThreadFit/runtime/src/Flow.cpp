@@ -96,7 +96,9 @@ struct Stats {
 #include "Partitions.inl"
 #endif
 struct GuideClearance;
+#include "LocalSleep.inl"
 struct Part {
+    LocalSleep restWork;
     Guard guard;GuideMetric metric;
     vector<float> budget;bool budgetReady=false;
     float limitAt(const GuideClearance&,int)const;
@@ -145,6 +147,7 @@ struct Part {
     int sparseLevel=0;
     void resolution(int next){
         if(sub==next)return;
+        restWork.wake();
         float k=float(next)/float(sub);
         // Powers of two. Re-evaluate compliance for the new physical dt.
         // Positions and velocities are SI values, carried through unchanged.
@@ -279,6 +282,7 @@ struct Part {
         return true;
     }
     void reset(){
+        restWork.wake();
         guard.filled=false;budgetReady=false;
 #ifdef TF_HAS_POOL
         validForecast=false;solver.dirty=true;
@@ -304,6 +308,15 @@ struct Part {
             return true;
         }
         if(surface)for(int i=0;i<h.n;i++)if(!good(surface[i].normal)||!good(surface[i].gap))return false;
+        // A new pose packet is not necessarily a change. Compare only after
+        // validating it. Keep the previous support planes if none were sent.
+        if(restWork.delay) {
+            bool same=animated && !lastWasSparse &&
+                !memcmp(posed.data(),base,n*sizeof(V)) &&
+                (!surface || !memcmp(anchor.data(),surface,h.n*sizeof(Plane)));
+            if(same){havePose=true;return true;}
+            restWork.wake();
+        }
         if(lastWasSparse){
             bindTransfer(current.data(),poseRef(),smooth.data(),skin,h.m,nullptr);
             lastWasSparse=false;
@@ -576,7 +589,12 @@ void Part::reconstruct(const Capsule*from,const Capsule*to,int count,bool check)
     if(surfaceBlend>0.f)for(int i=0;i<N;i++)current[i]=mix(current[i],rough[i],surfaceBlend);
     }
     if(count&&check&&reach.passes)reach.display(current.data(),posed,N,skin,props,range,to,count,h.clearance,stats.a);
-    if(count)memcpy(lastDense.data(),current.data(),N*sizeof(V));
+    if(count){
+        // lastDense is a second history input to swept capsule contacts.
+        // A stationary control net does not certify this surface by itself.
+        if(restWork.delay && memcmp(lastDense.data(),current.data(),N*sizeof(V)))restWork.wake();
+        memcpy(lastDense.data(),current.data(),N*sizeof(V));
+    }
     for(int i=0;i<N;i++)disp[i]=current[i]-posed[i];
     bindTransfer(current.data()+N,posed+N,disp.data(),extra,h.extras,disp.data()+N);
 }
@@ -695,15 +713,33 @@ struct Garment {
             p.sparseLevel=compact==2?1:0;
         }
         const WindStep* field=flows.prepare(next);
+        bool sameCaps=(nc==nCaps && (!nc || !items[0]->restWork.delay ||
+                                     !memcmp(shape,cap,nc*sizeof(Capsule))));
         if(nc!=nCaps){nCaps=nc;if(nc)memcpy(shape,cap,nc*sizeof(Capsule));}
 #ifdef TF_HAS_POOL
         if(tasks.pool){
+            for(int i=0;i<count;i++)items[i]->restWork.wake();
             tasks.last=-1;
             if(!nc&&runPool(air,ext,input,field))return 0;
             for(int i=0;i<count;i++){items[i]->validForecast=false;items[i]->solver.dirty=true;}
         }
 #endif
-        for(int i=0;i<count;i++)items[i]->solve(air,ext,clamp(input[6],0,2),clamp(input[7],.05f,5.f),clamp(input[8],0,3),shape,cap,nc,input[9]>.5f,field);
+        for(int i=0;i<count;i++){
+            auto& p=*items[i];
+            bool eligible=p.restWork.delay && p.prepared &&
+                !p.secondary && !p.sparse && !p.lastWasSparse &&
+                (!p.parent || p.parent->restWork.skipped) &&
+                (!p.coat || p.coat->restWork.skipped) &&
+                !p.self.cfg && !p.kernel->pressure.count && !field && !load.active && sameCaps &&
+                 p.lapGuard==0.f && p.detail==0.f && !(p.sub&1) &&
+                p.stats.a[11]==0.f;
+            if(p.restWork.begin(*p.kernel,air,ext,input,eligible)){
+                p.havePose=false;
+                continue;
+            }
+            p.solve(air,ext,clamp(input[6],0,2),clamp(input[7],.05f,5.f),clamp(input[8],0,3),shape,cap,nc,input[9]>.5f,field);
+            p.restWork.end(*p.kernel,eligible);
+        }
 #ifdef TF_HAS_POOL
         if(tasks.pool&&secondary)for(int i=0;i<count;i++)items[i]->seedForecast();
 #endif
@@ -748,9 +784,22 @@ API(fit_open) Garment*fit_open(const void*bytes,int n,int sub,int it,int hz){
 }
 API(fit_parts) int fit_parts(Garment*g){return g?g->count:0;}
 static inline Part*choose(Garment*g,int i){return g&&i>=0&&i<g->count?g->items[i]:nullptr;}
+API(fit_local_sleep) int fit_local_sleep(Garment*g,int steps){
+    if(!g||steps<0||steps==1||steps>36000)return -1;
+    if(steps)for(int i=0;i<g->count;i++){
+        Part& p=*g->items[i];
+        if(!p.restWork.reserve(p.kernel->states.size()))return -2;
+    }
+    for(int i=0;i<g->count;i++)g->items[i]->restWork.configure(steps);
+    return 0;
+}
+API(fit_sleeping) int fit_sleeping(Garment*g,int layer){
+    auto*p=choose(g,layer);return p?int(p->restWork.skipped):-1;
+}
 API(fit_capsule_limits) int fit_capsule_limits(Garment*g,int i,int passes,float ratio,float slide){
     Part*p=choose(g,i);
     if(!p||passes<0||passes>48||!(ratio>=1.f&&ratio<=2.f)||!(slide>=0.f&&slide<=6.f))return -1;
+    p->restWork.wake();
     p->reach={passes,ratio,slide};
     return 0;
 }
@@ -834,6 +883,7 @@ API(fit_inertia) int fit_inertia(Garment*g,float translation,float rotation){
 API(fit_discontinuity) void fit_discontinuity(Garment*g){
     if(!g)return;
     g->frame.clear();g->rootVelocity={};g->flows.valid=false;
+    for(int i=0;i<g->count;i++)g->items[i]->restWork.wake();
 #ifdef TF_HAS_POOL
     for(int j=0;j<g->count;j++){
         auto&p=*g->items[j];
@@ -863,6 +913,7 @@ API(fit_surface_passes)int fit_surface_passes(Garment*g,int i,int n){
     Part*a=choose(g,i);
     if(!a||n<0||n>96||n==1)return -1;
     if(n&&!a->stretch.h)return -2;
+    a->restWork.wake();
     a->stretch.mobility.resize(0);
     a->stretch.sweeps=n;
     if(n)a->stretch.allocate(a->h.m);
@@ -875,6 +926,7 @@ API(fit_surface_policy)int fit_surface_policy(Garment*g,int i,int passes,const f
     if(!mobility||n!=p->h.m||passes<2||passes>96)return -1;
     if(!p->stretch.h)return -2;
     for(int k=0;k<n;k++)if(!(mobility[k]>=0.f&&mobility[k]<=1.f))return -3;
+    p->restWork.wake();
     p->stretch.allocate(p->h.m);
     p->stretch.mobility.resize(n);
     memcpy(p->stretch.mobility.data(),mobility,sizeof(float)*n);

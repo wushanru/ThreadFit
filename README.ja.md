@@ -1,6 +1,6 @@
 # ThreadFit · リアルタイム布シミュレーション
 
-**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　　 [简体中文](README.md) · [English](README.en.md)
+**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　　 [简体中文](README.zh-CN.md) · [English](README.md)
 
 <p align="center">
   <a href="https://threadfit-emi.pages.dev/cut?lang=ja"><img src="examples/cut-preview.gif" alt="布の裁断、メッシュの分離と落下" width="49%"></a>
@@ -17,4 +17,4 @@ https://github.com/ycwdjb599-hub/ThreadFit
 モデルがまだなければ、同梱の試着室を起動してください。
 ```
 
-[学習用一式をダウンロード · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使い方](GUIDE.ja.md) · [衣装の実装](examples/ac03/README.ja.md) · [MIT](LICENSE) · [サンプル素材の利用条件](examples/ac03/sample/SAMPLE.md)
+[学習用一式をダウンロード · 179 MB](https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip) · [使い方](GUIDE.ja.md) · [部分スリープ](ThreadFit/docs/LOCAL_SLEEP.ja.md) · [衣装の実装](examples/ac03/README.ja.md) · [MIT](LICENSE) · [サンプル素材の利用条件](examples/ac03/sample/SAMPLE.md)

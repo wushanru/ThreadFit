@@ -102,6 +102,26 @@ class Cloth(Outfit):
     def __init__(self,profile,mesh,*,accelerated=True,weather='worn',substeps=4,rate=60):
         super().__init__(profile,mesh,accelerated=accelerated,weather=weather,substeps=substeps,rate=rate)
         self.inertia(.45,.40)
+    def _rest_mode(self,name,value):
+        import ctypes as c
+        a=self.actor
+        if not a.h:raise ValueError('Closed outfit')
+        if not hasattr(a.api,name):raise RuntimeError('Rebuild ThreadFit with local sleep support')
+        fn=getattr(a.api,name)
+        fn.argtypes=[c.c_void_p,c.c_int]
+        fn.restype=c.c_int
+        result=fn(a.h,value)
+        if result<0:raise ValueError('Invalid sleep operation')
+        return result
+    def local_sleep(self,quiet_steps=8):
+        """Opt into exact, per-part sleep. 0 wakes and disables it."""
+        from operator import index
+        n=index(quiet_steps)
+        if n and not 2<=n<=36000:raise ValueError('Expected 0 or 2..36000 quiet ticks')
+        self._rest_mode('fit_local_sleep',n)
+    def sleeping(self):
+        """Which parts reused their result on the last step, in simulation order."""
+        return tuple(bool(self._rest_mode('fit_sleeping',i))for i in range(self.actor.n))
     def control_map(self,part):
         """Copy driver indices, rest positions and display bind at the drivers.
         Use at setup. Operate in actor-local space, one ordinary panel at a time.

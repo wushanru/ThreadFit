@@ -1,4 +1,6 @@
-# ThreadFit 0.4.0-rc.5
+# ThreadFit 0.4.0-rc.6
+
+[局部休眠与唤醒](docs/LOCAL_SLEEP.md) · [English](docs/LOCAL_SLEEP.en.md) · [日本語](docs/LOCAL_SLEEP.ja.md)　CPU 可按部件复用稳定状态，Unity GPU 可按邻域跳过重复布长检查。沿用原接口时，CPU 休眠默认关闭。
 
 **有多件衣服时先看 [独立衣件与身体的接触](docs/ORDERED.md)。** 新增三件程序生成的试衣样例、跨实例的实时支撑与最终显示复查。按内外顺序单向传递，允许脱离与滑动，外层不对内层做对等反推。`inspection/run_dress.py` 可以从头生成两组 300 步的成功与失败对照。动态裁剪使用单独的实验模块。
 

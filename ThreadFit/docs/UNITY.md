@@ -1,5 +1,7 @@
 # Unity 接入
 
+新增[可选的局部休眠与 GPU 布长修正](LOCAL_SLEEP.md)。重新编译匹配的原生 DLL 后，普通部件可调用 LocalSleep(8)。GPU 修正使用独立计算着色器，按需接入。
+
 从独立文件加载多件衣物时，另复制 `unity/ThreadFitLayers.cs` 到普通程序集，`unity/ThreadFitDressCheck.cs` 到 Editor 目录。先复现 [三件独立服装的输入与逐点对照](ORDERED.md)。`ThreadFitLayerPair` 保留旧的单对末端修正。`ThreadFitLayers` 负责本步的多个支撑面和多件衣物。
 
 Windows x64、AVX2、Unity 6000.3.21f1 的独立工程已做原生调用测试。Unity C# 层是薄封装，只连接完整网格路径，材质、骨架、相机分级和场景生命周期仍由宿主控制。

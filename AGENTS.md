@@ -30,3 +30,7 @@ For character clothing start with examples/ac03/README.md (Chinese), README.en.m
 新对话请先读对应语言的 README 和 ThreadFit/AGENTS.md。保留原工程。将通用算法、示例数据、接入适配分开。新服装要在新的体模和动作下核验实际显示网格，记录失败帧和计时范围。
 
 新しいセッションでは対応する README と ThreadFit/AGENTS.md を読み、元のプロジェクトを保持します。汎用コードと素材、個別対応を分け、別の衣装は実際の体と動作で表示メッシュを検証します。失敗したフレームと計測範囲を記録してください。
+
+## Optional sleep checks
+
+If the host needs local sleep, read ThreadFit/docs/LOCAL_SLEEP.en.md after the baseline passes. Keep the same mesh, contact policy, timestep and inputs. Run both a fully active case and a mixed active/idle case. Report any output differences and wake failures. The existing browser demos do not exercise these native and compute paths.

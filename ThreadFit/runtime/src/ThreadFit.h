@@ -31,6 +31,11 @@ enum FitMeasure {
 };
 Fit *fit_open(const void *bytes,int size,int substeps,int override_passes,int steps_per_second);
 int fit_parts(Fit*);
+/* Optional exact local sleep. 0 disables it (default). 2..36000 stable
+ * physics ticks enable it. Reconfiguration wakes every part. */
+int fit_local_sleep(Fit*,int quiet_steps);
+/* 1 if this layer skipped a solve on the last step, 0 if awake, -1 if invalid. */
+int fit_sleeping(Fit*,int layer);
 int fit_nodes(Fit*,int layer);
 /* Copy once per asset. Each array must hold n=fit_nodes entries. The control
  * guide is rest[k] + (skin[driver[k]] - bindAtDriver[k]). */

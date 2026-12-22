@@ -1,6 +1,6 @@
 # ThreadFit · 使用教程
 
-[ThreadFit](README.md) · [English](GUIDE.en.md) · [日本語](GUIDE.ja.md)
+[ThreadFit](README.zh-CN.md) · [English](GUIDE.en.md) · [日本語](GUIDE.ja.md)
 
 **[在线裁布](https://threadfit-emi.pages.dev/cut?lang=zh)**　·　**[在线走跑与风场](https://threadfit-emi.pages.dev/run?lang=zh)**　·　[实验室首页](https://threadfit-emi.pages.dev/?lang=zh)
 
@@ -38,7 +38,8 @@ https://github.com/ycwdjb599-hub/ThreadFit/archive/refs/heads/main.zip
 
 ## 如何复用
 
-- 通用运行时为 [ThreadFit 0.4.0-rc.5](ThreadFit/README.md)。C++17 核心、材质、映射、分层接触、Unity 桥接和测试源码在 ThreadFit 下。网页版裁剪是独立 WASM 模块，来自 ThreadFit/cut。花鸟图案由 art.js 在本机程序绘制。
+- 通用运行时为 [ThreadFit 0.4.0-rc.6](ThreadFit/README.md)。C++17 核心、材质、映射、分层接触、Unity 桥接和测试源码在 ThreadFit 下。网页版裁剪是独立 WASM 模块，来自 ThreadFit/cut。花鸟图案由 art.js 在本机程序绘制。
+- [局部休眠](ThreadFit/docs/LOCAL_SLEEP.md) 可选。原生 CPU 路径能让独立的稳定部件暂时停止求解。Unity GPU 路径可以跳过同一步中未受影响的重复布长检查。原有网页示例保持原样。
 - 交给 Codex 时，从 [AGENTS.md](AGENTS.md) 开始。新服装需要自己的版型、绑定区、活动余量、材质、碰撞体和动作输入。贴身层优先跟随体模，袖口和下摆留出运动空间。多件服装要明确内外关系，按同一物理步传递支撑面。
 - 使用项目根目录的命令重建到全新目录。Python 3.12 可直接用内置 WASM 生成页面。Node.js 24 用于测试。重新编译模块使用 Zig 0.13.0。通用 Windows 原生库还需 MSVC、SDK 与 NumPy，详见 ThreadFit 子目录。网页运行无需这些构建工具。
 

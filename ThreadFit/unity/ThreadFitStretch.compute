@@ -1,0 +1,65 @@
+// MIT. Optional position-only Jacobi stretch pass. Source and destination
+// never alias. The first iteration always visits all points of this step.
+#pragma kernel Project
+#pragma kernel ProjectAudit
+#pragma kernel Commit
+#pragma target 5.0
+cbuffer ThreadFitOptions : register(b0) {
+    uint _TFSize, _TFPass, _TFLast, _TFLocal;
+    float4 _TFLimits;
+};
+StructuredBuffer<uint> _TFRow : register(t0);
+StructuredBuffer<uint2> _TFEdge : register(t1);
+StructuredBuffer<float> _TFMobility : register(t2);
+StructuredBuffer<float3> _TFIn : register(t3);
+RWStructuredBuffer<float3> _TFOut : register(u0);
+RWStructuredBuffer<uint> _TFWake : register(u1);
+RWStructuredBuffer<uint> _TFCount : register(u2);
+void wakePoint(uint i) {
+    uint next=(_TFPass&1u)!=0u?0u:_TFSize;
+    InterlockedOr(_TFWake[next+i],1u);
+}
+void relaxPoint(uint i,bool countSkips) {
+    if(i>=_TFSize)return;
+    uint bank=(_TFPass&1u)!=0u?_TFSize:0u;
+    if(_TFLocal!=0u && _TFPass!=0u) {
+        if(_TFWake[bank+i]==0u){
+            if(countSkips) InterlockedAdd(_TFCount[0],1u);
+            return;
+        }
+        _TFWake[bank+i]=0u;
+    }
+    float3 p=_TFIn[i];
+    float3 delta=0;
+    float weight=0;
+    uint first=_TFRow[i],end=_TFRow[i+1];
+    if(_TFMobility[i]>0) {
+        [loop]for(uint j=first;j<end;j++){
+            uint2 link=_TFEdge[j];
+            float rest=asfloat(link.y);
+            float3 v=p-_TFIn[link.x];
+            float d=max(1.e-9,length(v));
+            float x=clamp(d,rest*_TFLimits.x,rest*_TFLimits.y)-d;
+            if(abs(x)<2.e-7)continue;
+            float w=min(1.,abs(x)/(.1*rest));
+            delta+=v*(w*x/d);
+            weight+=w;
+        }
+    }
+    if(weight>0.){
+        float3 step=delta*(_TFLimits.z/weight);
+        p+=_TFMobility[i]*step*min(1.,_TFLimits.w*rsqrt(dot(step,step)+1.e-20));
+        // A symmetric adjacency is essential. Wake all readers, not only the writers.
+        if(_TFLocal!=0u && _TFLast==0u){
+            wakePoint(i);
+            [loop]for(uint j=first;j<end;j++)wakePoint(_TFEdge[j].x);
+        }
+    }
+    _TFOut[i]=p;
+}
+[numthreads(128,1,1)]
+void Project(uint i:SV_DispatchThreadID){relaxPoint(i,false);}
+[numthreads(128,1,1)]
+void ProjectAudit(uint i:SV_DispatchThreadID){relaxPoint(i,true);}
+[numthreads(128,1,1)]
+void Commit(uint i:SV_DispatchThreadID){if(i<_TFSize)_TFOut[i]=_TFIn[i];}
