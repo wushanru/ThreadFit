@@ -1,6 +1,6 @@
 # ThreadFit · Real-time cloth simulation
 
-**[Cut & pull](https://threadfit-emi.pages.dev/cut?lang=en)**　·　**[Run with wind](https://threadfit-emi.pages.dev/run?lang=en)**　　 [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
+**[Cut & pull](https://threadfit-emi.pages.dev/cut?lang=en)**　·　**[Run with wind](https://threadfit-emi.pages.dev/run?lang=en)**　　 [简体中文](README.zh-CN.md) · [日本語](README.ja.md) · [Support on Patreon](https://patreon.com/TYDevLab)
 
 <p align="center">
   <a href="https://threadfit-emi.pages.dev/cut?lang=en"><img src="examples/cut-preview.gif" alt="Fabric separates and falls along a diagonal cut" width="49%"></a>

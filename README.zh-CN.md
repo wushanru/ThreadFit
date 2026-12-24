@@ -1,6 +1,6 @@
 # ThreadFit · 实时布料模拟
 
-**[在线裁布](https://threadfit-emi.pages.dev/cut?lang=zh)**　·　**[在线走跑与风场](https://threadfit-emi.pages.dev/run?lang=zh)**　　 [English](README.md) · [日本語](README.ja.md)
+**[在线裁布](https://threadfit-emi.pages.dev/cut?lang=zh)**　·　**[在线走跑与风场](https://threadfit-emi.pages.dev/run?lang=zh)**　　 [English](README.md) · [日本語](README.ja.md) · [在 Patreon 上支持我](https://patreon.com/TYDevLab)
 
 <p align="center">
   <a href="https://threadfit-emi.pages.dev/cut?lang=zh"><img src="examples/cut-preview.gif" alt="斜切布面，慢放网格分离与布片下落" width="49%"></a>

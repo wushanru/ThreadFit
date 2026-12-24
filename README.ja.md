@@ -1,6 +1,6 @@
 # ThreadFit · リアルタイム布シミュレーション
 
-**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　　 [简体中文](README.zh-CN.md) · [English](README.md)
+**[布を切る・引く](https://threadfit-emi.pages.dev/cut?lang=ja)**　·　**[走行と風](https://threadfit-emi.pages.dev/run?lang=ja)**　　 [简体中文](README.zh-CN.md) · [English](README.md) · [Patreonで応援する](https://patreon.com/TYDevLab)
 
 <p align="center">
   <a href="https://threadfit-emi.pages.dev/cut?lang=ja"><img src="examples/cut-preview.gif" alt="布の裁断、メッシュの分離と落下" width="49%"></a>
